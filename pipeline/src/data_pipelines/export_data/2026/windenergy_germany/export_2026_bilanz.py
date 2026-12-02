@@ -3,19 +3,16 @@
 Run from ``pipeline/`` with local copies of the Bundesnetzagentur workbooks::
 
     PYTHONPATH=. python src/data_pipelines/export_data/2026/windenergy_germany/export_2026_bilanz.py \\
-        --statistik-xlsx /path/to/Statistik_Onshore.xlsx \\
-        --november-xlsx /path/to/ListeZuschlaegeNov2026.xlsx
+        --statistik-xlsx /path/to/Statistik_Onshore.xlsx --retrieved-on YYYY-MM-DD
 
     PYTHONPATH=. python src/data_pipelines/export_data/2026/windenergy_germany/export_2026_bilanz.py \\
-        --statistik-xlsx /path/to/Statistik_Onshore.xlsx \\
-        --november-xlsx /path/to/ListeZuschlaegeNov2026.xlsx \\
+        --statistik-xlsx /path/to/Statistik_Onshore.xlsx --retrieved-on YYYY-MM-DD \\
         --output-dir ../frontend/src/data_ingestion/data/2026/windkraftausschreibungen-2026-bilanz
 
-No network requests are made during export. As of 2026-12-02, the Bundesnetzagentur
-cumulative workbook ``Statistik_Onshore.xlsx`` (v=18) covers the 42 EEG Wind rounds
-from 2017-05-01 through 2026-08-01, while the 2026-11-01 results were published on
-2026-12-01 on the official auction pages and in ``ListeZuschlaegeNov2026.xlsx``.
-This exporter reconciles both official sources and verifies totals to the single kW.
+No network requests are made during export. The only input is the official
+Bundesnetzagentur workbook ``Statistik_Onshore.xlsx``. The export refuses to run
+until that workbook contains all four 2026 rounds including 2026-11-01; no values
+are entered by hand.
 """
 
 from __future__ import annotations
@@ -117,20 +114,7 @@ GERMAN_STATES = [
     "Thüringen",
 ]
 
-# Official BNetzA figures for Gebotstermin 2026-11-01 (published 2026-12-01 on
-# BeendeteAusschreibungen/start.html, GT01112026/start.html and press release 20261201_Wind.html).
-NOVEMBER_2026_SUMMARY = {
-    "datum": "2026-11-01",
-    "ausschreibungsvolumen_kw": 2495009,
-    "hoechstwert_ct_kwh": 7.25,
-    "gebotsmenge_kw": 5833185,
-    "anzahl_gebote": 490,
-    "zuschlagsmenge_kw": 2518149,
-    "anzahl_zuschlaege": 228,
-    "zuschlagswert_min_ct_kwh": 3.75,
-    "zuschlagswert_max_ct_kwh": 4.74,
-    "zuschlagswert_ct_kwh": 4.48,
-}
+LAST_ROUND = "2026-11-01"
 
 REGION_GROUPS = [
     ("NI", "Niedersachsen", ["Niedersachsen"]),
@@ -207,34 +191,6 @@ def load_rounds_from_statistik(statistik_xlsx: Path) -> list[dict[str, object]]:
     return records
 
 
-def load_november_awards_by_state(november_xlsx: Path) -> tuple[int, int, dict[str, int]]:
-    df_nov = pd.read_excel(november_xlsx, skiprows=3)
-    require("Gebotsmenge" in df_nov.columns, "missing Gebotsmenge column in November workbook")
-    require("Angegebener Standort der Anlage" in df_nov.columns, "missing Standort column in November workbook")
-    df_nov = df_nov.dropna(subset=["Gebotsmenge"]).copy()
-
-    by_state = {state: 0 for state in GERMAN_STATES}
-    for _, row in df_nov.iterrows():
-        location = str(row["Angegebener Standort der Anlage"]).strip()
-        state = location.split(",", 1)[0].strip()
-        require(state in by_state, f"unexpected Bundesland in November awards: {state!r}")
-        kw = int(round(float(row["Gebotsmenge"])))
-        require(kw > 0, f"non-positive award capacity: {kw}")
-        by_state[state] += kw
-
-    total_awards = len(df_nov)
-    total_kw = sum(by_state.values())
-    require(
-        total_awards == NOVEMBER_2026_SUMMARY["anzahl_zuschlaege"],
-        f"November award count mismatch: {total_awards} != {NOVEMBER_2026_SUMMARY['anzahl_zuschlaege']}",
-    )
-    require(
-        total_kw == NOVEMBER_2026_SUMMARY["zuschlagsmenge_kw"],
-        f"November award sum mismatch: {total_kw} != {NOVEMBER_2026_SUMMARY['zuschlagsmenge_kw']}",
-    )
-    return total_awards, total_kw, by_state
-
-
 def load_states_from_statistik(statistik_xlsx: Path) -> dict[str, dict[str, int]]:
     raw = pd.read_excel(statistik_xlsx, sheet_name="Übersicht_Bundesland", skiprows=5, header=[0, 1])
     states = [str(raw.columns[i][1]).strip() for i in range(18, 35)]
@@ -255,14 +211,12 @@ def load_states_from_statistik(statistik_xlsx: Path) -> dict[str, dict[str, int]
     return by_round
 
 
-def build_datasets(
-    statistik_xlsx: Path,
-    november_xlsx: Path,
-) -> tuple[dict[str, bytes], dict[str, object]]:
+def build_datasets(statistik_xlsx: Path, retrieved_on: str) -> tuple[dict[str, bytes], dict[str, object]]:
     round_records = load_rounds_from_statistik(statistik_xlsx)
-    existing_dates = {rec["datum"] for rec in round_records}
-    if NOVEMBER_2026_SUMMARY["datum"] not in existing_dates:
-        round_records.append(dict(NOVEMBER_2026_SUMMARY))
+    require(
+        LAST_ROUND in {rec["datum"] for rec in round_records},
+        f"Statistik_Onshore.xlsx does not contain {LAST_ROUND} yet; wait for the official update",
+    )
     round_records.sort(key=lambda item: item["datum"])
 
     require(len(round_records) == 43, f"expected 43 total EEG Wind rounds, found {len(round_records)}")
@@ -321,9 +275,7 @@ def build_datasets(
 
     # 3. Bundesländer 2025 vs 2026
     states_by_round = load_states_from_statistik(statistik_xlsx)
-    _, _, nov_states = load_november_awards_by_state(november_xlsx)
-    if NOVEMBER_2026_SUMMARY["datum"] not in states_by_round:
-        states_by_round[NOVEMBER_2026_SUMMARY["datum"]] = nov_states
+    require(LAST_ROUND in states_by_round, f"Übersicht_Bundesland does not contain {LAST_ROUND} yet")
 
     totals_by_year_state: dict[int, dict[str, int]] = {}
     for year in (2025, 2026):
@@ -395,8 +347,7 @@ def build_datasets(
         "schema_version": 1,
         "kind": "frozen_windkraftausschreibungen_2026_bilanz_article",
         "methodology_version": VERSION,
-        "snapshot_date": "2026-12-02",
-        "period": {
+                "period": {
             "first_round": "2017-05-01",
             "last_round": "2026-11-01",
             "rounds": len(rounds_rows),
@@ -406,24 +357,11 @@ def build_datasets(
         "sources": {
             "statistik_onshore": {
                 "name": "Bundesnetzagentur – Statistiken: Windenergieanlagen an Land – Ausschreibungen",
-                "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/_DL/Statistiken/Statistik_Onshore.xlsx?__blob=publicationFile&v=18",
+                "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/_DL/Statistiken/Statistik_Onshore.xlsx?__blob=publicationFile",
                 "overview_url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/Wind_Onshore/BeendeteAusschreibungen/start.html",
-                "retrieved_on": "2026-12-02",
-                "coverage": "2017-05-01 to 2026-08-01 (42 EEG Wind rounds)",
+                "retrieved_on": retrieved_on,
+                "coverage": "2017-05-01 to 2026-11-01 (43 EEG Wind rounds)",
                 "sha256": sha256_file(statistik_xlsx),
-                "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
-                "license_url": "https://www.govdata.de/dl-de/by-2-0",
-                "terms_url": "https://www.bundesnetzagentur.de/DE/Service/Impressum/start.html",
-            },
-            "november_2026_round": {
-                "name": "Bundesnetzagentur – Wind an Land: Gebotstermin 1. November 2026 (Zuschlagsliste & Bekanntgabe)",
-                "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/_DL/Onshore/Zuschlagslisten/ListeZuschlaegeNov2026.xlsx?__blob=publicationFile&v=2",
-                "announcement_url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/Wind_Onshore/GT01112026/start.html",
-                "press_release_url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261201_Wind.html",
-                "published_on": "2026-12-01",
-                "retrieved_on": "2026-12-02",
-                "coverage": "2026-11-01 (1 EEG Wind round, 228 awards)",
-                "sha256": sha256_file(november_xlsx),
                 "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
                 "license_url": "https://www.govdata.de/dl-de/by-2-0",
                 "terms_url": "https://www.bundesnetzagentur.de/DE/Service/Impressum/start.html",
@@ -457,8 +395,8 @@ def write_atomic(target: Path, content: bytes) -> None:
         raise
 
 
-def export_package(statistik_xlsx: Path, november_xlsx: Path, output_dir: Path) -> dict[str, object]:
-    payloads, manifest = build_datasets(statistik_xlsx, november_xlsx)
+def export_package(statistik_xlsx: Path, retrieved_on: str, output_dir: Path) -> dict[str, object]:
+    payloads, manifest = build_datasets(statistik_xlsx, retrieved_on)
     # Write data payloads first, then promote the manifest last.
     for name, data in payloads.items():
         write_atomic(output_dir / name, data)
@@ -470,14 +408,14 @@ def export_package(statistik_xlsx: Path, november_xlsx: Path, output_dir: Path) 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Export frozen 2017–2026 onshore wind auction evidence.")
     parser.add_argument("--statistik-xlsx", type=Path, required=True, help="Local copy of Statistik_Onshore.xlsx")
-    parser.add_argument("--november-xlsx", type=Path, required=True, help="Local copy of ListeZuschlaegeNov2026.xlsx")
+    parser.add_argument("--retrieved-on", required=True, help="Download date of the workbook (YYYY-MM-DD)")
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT, help="Target output directory")
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> None:
     args = parse_args(argv)
-    manifest = export_package(args.statistik_xlsx, args.november_xlsx, args.output_dir)
+    manifest = export_package(args.statistik_xlsx, args.retrieved_on, args.output_dir)
     print(f"Exported {len(manifest['files'])} CSVs + {MANIFEST} to {args.output_dir}")
 
 

@@ -61,8 +61,8 @@ function validateWindkraftausschreibungen2026Bilanz(dataDir = path.join(__dirnam
   requireValid(same(Object.keys(metadata.files).sort(), Object.keys(CONTRACTS).sort()), 'manifest file allowlist mismatch');
   requireValid(
     metadata.sources?.statistik_onshore?.license === 'Datenlizenz Deutschland – Namensnennung – Version 2.0'
-    && metadata.sources?.november_2026_round?.license === 'Datenlizenz Deutschland – Namensnennung – Version 2.0',
-    'source licenses missing',
+    && Object.keys(metadata.sources).length === 1,
+    'source must be the official statistics workbook only',
   );
 
   const tables = {};
