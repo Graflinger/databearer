@@ -39,6 +39,7 @@ Rows are sorted by ID so that parallel branches edit different lines.
 | `strom-ytd` | story | in review | `feature/dashboard-strom-ytd` | [#31](https://github.com/Graflinger/databearer/pull/31) | `docs/strom_ytd.md` (on branch) | Review the article `/posts/2026/strom-2026-ytd-zahlen/`. The January–September 9 window is time-sensitive, so decide soon whether to publish as-is or refresh. Merge `main` in (28 behind). |
 | `stromhandel` | story | in review | `feature/dashboard-stromhandel-jahre` | [#32](https://github.com/Graflinger/databearer/pull/32) | `docs/stromhandel_post.md` (on branch) | Review the article `/posts/2026/stromimporte-exporte-deutschland/`. Merge `main` in (28 behind), then merge. |
 | `weekly-release-promotion` | infra | in review | `feature/weekly-release-promotion` | [#49](https://github.com/Graflinger/databearer/pull/49) | — | Review. Merging enables automatic promotion of `main` to production every Sunday. |
+| `windkraftausschreibungen-2026-bilanz` | story | in review | `feature/windkraftausschreibungen-2026-bilanz` | — | `docs/windkraftausschreibungen_2026_bilanz.md` | Review the article `/posts/2026/windkraftausschreibungen-2026-bilanz/`, then merge and add to `release-promotion`. |
 
 ## Ideas without a branch
 
