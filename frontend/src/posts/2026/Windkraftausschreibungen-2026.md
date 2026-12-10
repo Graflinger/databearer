@@ -112,7 +112,7 @@ Damit liegt der Zuschlagswert erstmals seit Februar 2018 wieder unter der Marke 
 
 ## Ausblick auf das weitere Ausschreibungsjahr
 
-Dieser Beitrag wertet die Februarrunde aus, eine von vier regulären Ausschreibungen des Jahres. Die weiteren Gebotstermine liegen im Mai, August und November; ihre Ergebnisse sind im eingefrorenen Datenstand dieses Beitrags nicht enthalten. Der Auftakt deutet aber darauf hin, dass 2026 an die starke Entwicklung von 2025 anknüpfen könnte: Die Nachfrage steigt, die Mengen werden voll vergeben und der Preis sinkt.
+Dieser Beitrag wertet die Februarrunde aus, eine von vier regulären Ausschreibungen des Jahres. Die weiteren Gebotstermine liegen im Mai, August und November; ihre Ergebnisse sind im eingefrorenen Datenstand dieses Beitrags nicht enthalten. Die vollständige [Jahresbilanz der Windkraftausschreibungen 2026](/posts/2026/windkraftausschreibungen-2026-bilanz/) wertet alle vier Runden bis zum Gebotstermin im November aus. Der Auftakt deutet aber darauf hin, dass 2026 an die starke Entwicklung von 2025 anknüpfen könnte: Die Nachfrage steigt, die Mengen werden voll vergeben und der Preis sinkt.
 
 Wie nachhaltig dieser Trend ist, liegt am Ende auch in den Händen der Politik. Damit aus den Zuschlägen tatsächlich Anlagen werden, müssen die Projekte innerhalb der vorgesehenen Fristen ans Netz gehen – und der Ausbau darf nicht erneut ausgebremst werden, wie damals bei der berüchtigten Altmaierdelle. Die Voraussetzungen sind jedenfalls selten so gut gewesen wie zu Beginn dieses Jahres. Weitere Einordnungen zu diesem Thema finden sich im Themenbereich [Energie](/themen/energie/) und [Wirtschaft](/themen/wirtschaft/).
 
