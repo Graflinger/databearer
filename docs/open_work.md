@@ -32,7 +32,7 @@ Rows are sorted by ID so that parallel branches edit different lines.
 
 | ID | Type | Status | Branch | PR | Docs | Next step |
 | --- | --- | --- | --- | --- | --- | --- |
-| `blog-image-metaphors` | chore | in review | `chore/blog-image-metaphors` | [#63](https://github.com/Graflinger/databearer/pull/63) | — | Review updated `image-generation` skill and refreshed hero image for `/posts/2026/strompreis-gaspreis-erneuerbare/`, then merge and promote. |
+| `blog-image-metaphors` | chore | in review | `chore/blog-image-metaphors` | [#63](https://github.com/Graflinger/databearer/pull/63) | — | Review updated `image-generation` skill and refreshed hero images for `/posts/2026/strompreis-gaspreis-erneuerbare/` and `/posts/2026/batteriespeicher-wandel/`, then merge and promote. |
 | `energieintensive-industrie` | story | in progress | `feature/energieintensive-industrie` | [#55](https://github.com/Graflinger/databearer/pull/55) (draft) | — | Finish the draft, then mark the PR ready for review. |
 | `erneuerbare-wachstum` | story | in review | `feature/dashboard-erneuerbare-wachstum` | [#34](https://github.com/Graflinger/databearer/pull/34) | `docs/erneuerbare_wachstum.md` (on branch) | Review the article `/posts/2026/solar-boomt-wind-waechst/`. Merge `main` in, then merge. |
 | `gas-importabhaengigkeit` | story | in progress | `feature/gas-importabhaengigkeit` | [#54](https://github.com/Graflinger/databearer/pull/54) (draft) | — | Finish the draft, then mark the PR ready for review. |
@@ -40,15 +40,14 @@ Rows are sorted by ID so that parallel branches edit different lines.
 | `image-caption-ai-label` | chore | in review | `chore/image-caption-ai-label` | [#50](https://github.com/Graflinger/databearer/pull/50) | — | Review and merge. Captions are public, so add the PR to `release-promotion` after merging. |
 | `negative-strompreise` | story | in progress | `feature/negative-strompreise` | [#58](https://github.com/Graflinger/databearer/pull/58) (draft) | — | Finish the draft, then mark the PR ready for review. |
 | `netzeingriffe` | story | in review | `feature/dashboard-netzeingriffe-stabilitaet` | [#33](https://github.com/Graflinger/databearer/pull/33) | `docs/netzeingriffe.md` (on branch) | Review the article `/posts/2026/netzeingriffe-netzstabilitaet/`. Merge `main` in. Follow-up idea: the documented BNetzA SAIDI route. |
-| `photo-credits` | chore | in review | `feature/photo-credits` | [#61](https://github.com/Graflinger/databearer/pull/61) | — | Review and merge optional photo credits for article header images. |
 | `pr-public-text-policy` | docs | in review | `chore/pr-public-text-policy` | [#59](https://github.com/Graflinger/databearer/pull/59) | — | Review and merge. |
 | `pv-lernkurve` | story | in progress | `feature/pv-lernkurve-deutschland` | [#60](https://github.com/Graflinger/databearer/pull/60) (draft) | `docs/pv_lernkurve.md` (on branch) | Editorial review of `/posts/2026/deutschland-solarstrom-lernkurve/` (`draft: true`), then remove the draft flag and mark the PR ready. |
-| `release-promotion` | infra | awaiting release | `main` → `releases/cloudflare` | — | [dashboard publication](dashboard_publication.md) | Nothing pending. Last promotion: fast-forward to `51cd785` on 2026-11-01 (#44, #47, #52 now in release ancestry; live checks passed). |
+| `release-promotion` | infra | awaiting release | `main` → `releases/cloudflare` | — | [dashboard publication](dashboard_publication.md) | Nothing pending. Last promotion includes #62 (`f8d5db6`, now in `releases/cloudflare`). |
 | `strom-ytd` | story | in review | `feature/dashboard-strom-ytd` | [#31](https://github.com/Graflinger/databearer/pull/31) | `docs/strom_ytd.md` (on branch) | Review the article `/posts/2026/strom-2026-ytd-zahlen/`. The January–September 9 window is time-sensitive, so decide soon whether to publish as-is or refresh. Merge `main` in. |
 | `stromhandel` | story | in review | `feature/dashboard-stromhandel-jahre` | [#32](https://github.com/Graflinger/databearer/pull/32) | `docs/stromhandel_post.md` (on branch) | Review the article `/posts/2026/stromimporte-exporte-deutschland/`. Merge `main` in, then merge. |
+| `tracker-wind-2026-live` | docs | in review | `chore/tracker-wind-2026-live` | [#64](https://github.com/Graflinger/databearer/pull/64) | — | Review and merge tracker update recording live promotion of #62. |
 | `waermepumpen-absatz` | story | in progress | `feature/waermepumpen-absatz` | [#56](https://github.com/Graflinger/databearer/pull/56) (draft) | — | Finish the draft, then mark the PR ready for review. |
 | `weekly-release-promotion` | infra | in review | `feature/weekly-release-promotion` | [#49](https://github.com/Graflinger/databearer/pull/49) | — | Review. Merging enables automatic promotion of `main` to production every Sunday. |
-| `windkraftausschreibungen-2026-bilanz` | story | in review | `feature/windkraftausschreibungen-2026-bilanz` | [#62](https://github.com/Graflinger/databearer/pull/62) | — | Review and merge Jahresbilanz der Windkraftausschreibungen 2026. |
 
 ## Ideas without a branch
 
