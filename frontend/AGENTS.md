@@ -126,7 +126,7 @@ draft: true                        # boolean; remove when publishing
 excerpt: "Key finding first, 1–2 plain-text sentences"
 image: "/images/blog_card_images/2025/filename.png"
 imageAlt: ""                       # describe informative heroes; empty if decorative
-imageText: "Visible image caption" # also JSON Feed `_image_alt`
+imageText: "Visible image caption (KI-generiert)" # AI card images end with (KI-generiert); also JSON Feed `_image_alt`
 # socialImage: "/images/blog_card_images/2025/social.png"
 # socialImageAlt: "Description of the social preview image"
 topic: ["energie", "wirtschaft"]   # determines topic collections

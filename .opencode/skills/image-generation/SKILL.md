@@ -123,7 +123,9 @@ recommend rotating it.
    ```
 
    **Mandatory AI label:** Every AI-generated image's `imageText` caption MUST
-   end with `(KI-generiert)`.
+   end with ` (KI-generiert)` (no `"KI-generiertes Symbolbild:"` prefix and no
+   period before the parenthesis; enforced by
+   `frontend/tests/post-image-captions.test.js`).
 
 3. Verify the copied image:
 
