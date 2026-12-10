@@ -32,7 +32,7 @@ Rows are sorted by ID so that parallel branches edit different lines.
 
 | ID | Type | Status | Branch | PR | Docs | Next step |
 | --- | --- | --- | --- | --- | --- | --- |
-| `blog-image-metaphors` | chore | in progress | `chore/blog-image-metaphors` | — | — | Review updated `image-generation` skill and refreshed hero image for `/posts/2026/strompreis-gaspreis-erneuerbare/`, then merge and promote. |
+| `blog-image-metaphors` | chore | in review | `chore/blog-image-metaphors` | [#63](https://github.com/Graflinger/databearer/pull/63) | — | Review updated `image-generation` skill and refreshed hero image for `/posts/2026/strompreis-gaspreis-erneuerbare/`, then merge and promote. |
 | `energieintensive-industrie` | story | in progress | `feature/energieintensive-industrie` | [#55](https://github.com/Graflinger/databearer/pull/55) (draft) | — | Finish the draft, then mark the PR ready for review. |
 | `erneuerbare-wachstum` | story | in review | `feature/dashboard-erneuerbare-wachstum` | [#34](https://github.com/Graflinger/databearer/pull/34) | `docs/erneuerbare_wachstum.md` (on branch) | Review the article `/posts/2026/solar-boomt-wind-waechst/`. Merge `main` in, then merge. |
 | `gas-importabhaengigkeit` | story | in progress | `feature/gas-importabhaengigkeit` | [#54](https://github.com/Graflinger/databearer/pull/54) (draft) | — | Finish the draft, then mark the PR ready for review. |
