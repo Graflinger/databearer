@@ -24,3 +24,11 @@ data/**
 !data/2026/strompreis-korrelation/strompreis_korrelation_regression.csv
 !data/2026/strompreis-korrelation/strompreis_korrelation_2026.csv
 !data/2026/strompreis-korrelation/strompreis_korrelation_metadata.json
+
+# Frozen, validated evidence for the 2026 full-year onshore wind auctions article.
+!data/2026/windkraftausschreibungen-2026-bilanz/
+!data/2026/windkraftausschreibungen-2026-bilanz/windkraft_2026_runden.csv
+!data/2026/windkraftausschreibungen-2026-bilanz/windkraft_2026_jahre.csv
+!data/2026/windkraftausschreibungen-2026-bilanz/windkraft_2026_bundeslaender.csv
+!data/2026/windkraftausschreibungen-2026-bilanz/windkraft_2026_regionen_chart.csv
+!data/2026/windkraftausschreibungen-2026-bilanz/windkraftausschreibungen_2026_bilanz_metadata.json
