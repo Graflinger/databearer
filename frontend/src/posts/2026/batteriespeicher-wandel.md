@@ -3,8 +3,8 @@ title: "Große Speicher treiben den Batterieausbau"
 date: 2026-09-27
 excerpt: "Große Batteriespeicher liefern einen immer größeren Teil der neuen Speicherkapazität in Deutschland. 2026 stellen sie schon fast die Hälfte, und das Jahr übertrifft bereits nach knapp neun Monaten das gesamte Vorjahr."
 image: "/images/blog_card_images/2026/batteriespeicher-wandel.png"
-imageAlt: "Illustration: Batteriespeicher-Schränke zwischen Solarmodulen, dahinter Windräder und ein Bauernhaus in hügeliger Landschaft bei Sonnenuntergang"
-imageText: "Große Batteriespeicher liefern einen immer größeren Teil der neuen Speicherkapazität"
+imageAlt: "Ein Braunbär sitzt in der Abenddämmerung neben einer warmen Laterne auf einem Holzsteg und beobachtet eine Ente auf dem stillen See, gegenüber ein beleuchtetes Dorf mit Wasserturm"
+imageText: "Wenn die Sonne untergeht, gehen die Lichter an – genau diese Abendlücke der ‚Duck Curve‘ füllen große Speicher (KI-generiert)"
 topic: ["energie", "wirtschaft"]
 fullWidthCard: false
 permalink: /posts/2026/batteriespeicher-wandel/

@@ -117,10 +117,13 @@ recommend rotating it.
    ```yaml
    image: "/images/blog_card_images/<year>/my-post-image.png"
    imageAlt: "Description of what the image shows" # empty only if decorative
-   imageText: "Visible editorial image caption"
+   imageText: "Visible editorial image caption (KI-generiert)"
    # socialImage: "/images/blog_card_images/<year>/my-post-social.png"
    # socialImageAlt: "Description of the social preview image"
    ```
+
+   **Mandatory AI label:** Every AI-generated image's `imageText` caption MUST
+   end with `(KI-generiert)`.
 
 3. Verify the copied image:
 
@@ -226,7 +229,8 @@ style**. Only deviate if the user explicitly asks for another style for a post.
   twilight tones for sober or critical posts, staying calm rather than dramatic.
 - **Captions and alt text for metaphors:** Keep `imageAlt` descriptive of what
   is literally depicted in the illustration; `imageText` can carry the editorial
-  takeaway or gently connect the metaphor to the post.
+  takeaway or gently connect the metaphor to the post and **must always end with
+  `(KI-generiert)`** for AI-generated images.
 
 ### Always include
 
