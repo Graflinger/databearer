@@ -114,7 +114,7 @@ Selbst das teuerste noch bezuschlagte Gebot im November (**4,74 ct/kWh**) lag da
   </div>
 </div>
 
-Historisch gab es nur zwei noch niedrigere Runden: August und November 2017 mit **4,28** und **3,82 ct/kWh**. Diese Ausreißer sind allerdings nicht vergleichbar. Damals durften Bürgerenergiegesellschaften ohne Genehmigung nach dem Bundes-Immissionsschutzgesetz (BImSchG) bieten und erhielten deutlich längere Umsetzungsfristen; die Realisierungsraten dieser beiden Runden lagen laut Bundesnetzagentur bei lediglich **5,55 Prozent** beziehungsweise **0,74 Prozent**. Seit ab 2018 alle Bieter eine Genehmigung vorlegen müssen, markierte der Februar 2018 mit **4,73 ct/kWh** den Tiefstand – die Novemberrunde 2026 unterbietet diesen Wert nun deutlich.
+Seit Einführung der Ausschreibungen im Jahr 2017 gab es nur zwei noch niedrigere Runden: August und November 2017 mit **4,28** und **3,82 ct/kWh**. Diese Ausreißer sind allerdings nicht vergleichbar. Damals durften Bürgerenergiegesellschaften ohne Genehmigung nach dem Bundes-Immissionsschutzgesetz (BImSchG) bieten und erhielten deutlich längere Umsetzungsfristen; die Realisierungsraten dieser beiden Runden lagen laut Bundesnetzagentur bei lediglich **5,55 Prozent** beziehungsweise **0,74 Prozent**. Seit ab 2018 alle Bieter eine Genehmigung vorlegen müssen, markierte der Februar 2018 mit **4,73 ct/kWh** den Tiefstand – die Novemberrunde 2026 unterbietet diesen Wert nun deutlich.
 
 Gleichzeitig zeigt der starke Preiswettbewerb, wer bei so knappen Zuschlägen zum Zug kommt – und wer nicht.
 
