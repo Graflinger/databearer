@@ -17,7 +17,7 @@ const write = (name, content) => {
   fs.writeFileSync(file, content);
 };
 const copy = (name) => write(name, fs.readFileSync(path.join(root, 'src', name)));
-for (const name of ['_data/site.js', '_includes/base.njk',
+for (const name of ['_data/site.js', '_includes/base.njk', '_includes/partials/logo.njk',
   'posts/posts.11tydata.js', 'feed.njk', 'feed.json.njk', 'sitemap.njk', 'robots.njk', '404.md', 'images/logo_big.png']) copy(name);
 // The real search index template, loaded in place so its relative requires resolve.
 write('search.11ty.js', `module.exports = require(${JSON.stringify(path.join(root, 'src/search.11ty.js'))});\n`);
