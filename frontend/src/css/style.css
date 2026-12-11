@@ -121,23 +121,28 @@ a:focus-visible {
 }
 
 .logo a:hover .db-eye,
-.logo a:focus-visible .db-eye {
+.logo a:focus-visible .db-eye,
+.logo-image:hover .db-eye {
   animation: db-logo-blink 0.95s ease-in-out forwards;
 }
 .logo a:hover .db-ear-far,
-.logo a:focus-visible .db-ear-far {
+.logo a:focus-visible .db-ear-far,
+.logo-image:hover .db-ear-far {
   animation: db-logo-ear-perk 0.65s ease-in-out 0.08s forwards;
 }
 .logo a:hover .db-star-lg,
-.logo a:focus-visible .db-star-lg {
+.logo a:focus-visible .db-star-lg,
+.logo-image:hover .db-star-lg {
   animation: db-logo-twinkle 0.7s ease-in-out 0s forwards;
 }
 .logo a:hover .db-star-top,
-.logo a:focus-visible .db-star-top {
+.logo a:focus-visible .db-star-top,
+.logo-image:hover .db-star-top {
   animation: db-logo-twinkle 0.65s ease-in-out 0.12s forwards;
 }
 .logo a:hover .db-star-left,
-.logo a:focus-visible .db-star-left {
+.logo a:focus-visible .db-star-left,
+.logo-image:hover .db-star-left {
   animation: db-logo-twinkle 0.65s ease-in-out 0.22s forwards;
 }
 
@@ -192,7 +197,12 @@ a:focus-visible {
   .logo a:focus-visible .db-ear-far,
   .logo a:focus-visible .db-star-lg,
   .logo a:focus-visible .db-star-top,
-  .logo a:focus-visible .db-star-left {
+  .logo a:focus-visible .db-star-left,
+  .logo-image:hover .db-eye,
+  .logo-image:hover .db-ear-far,
+  .logo-image:hover .db-star-lg,
+  .logo-image:hover .db-star-top,
+  .logo-image:hover .db-star-left {
     animation: none;
   }
 }
@@ -920,7 +930,8 @@ a:focus-visible {
   margin: 40px 0;
 }
 
-.post-content img {
+.post-content img,
+.post-content .logo-image {
   width: 120%;
   height: auto;
   margin: 0 -10%;
@@ -1172,7 +1183,8 @@ a:focus-visible {
     font-size: 17px;
     line-height: 1.7;
   }
-  .post-content img {
+  .post-content img,
+  .post-content .logo-image {
     width: 100%;
     height: auto;
     margin: 0 0;

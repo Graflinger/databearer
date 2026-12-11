@@ -5,7 +5,7 @@ excludeFromSitemap: true
 ---
 
 <figure>
-  <img src="/images/logo_transparent.svg" alt="Databearer Logo">
+  {% include "partials/logo.njk" %}
 </figure>
 
 # Supporte mich

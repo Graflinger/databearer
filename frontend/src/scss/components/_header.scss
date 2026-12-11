@@ -43,7 +43,8 @@
 }
 
 .logo a:hover,
-.logo a:focus-visible {
+.logo a:focus-visible,
+.logo-image:hover {
   .db-eye {
     animation: db-logo-blink 0.95s ease-in-out forwards;
   }
@@ -122,7 +123,11 @@
   .logo a:hover,
   .logo a:focus-visible {
     opacity: 0.85;
+  }
 
+  .logo a:hover,
+  .logo a:focus-visible,
+  .logo-image:hover {
     .db-eye,
     .db-ear-far,
     .db-star-lg,
