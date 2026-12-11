@@ -1,70 +1,68 @@
-/* Chart Section Styles */
+/* Chart Section Styles — Editorial Data Panel */
 .chart-section {
   margin: 2.5rem 0;
-  padding: 1.5rem;
-  border-radius: 8px;
-  background-color: #fafafa;
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--brand-gold);
 }
 
 .chart-section h3 {
-  font-size: 20px;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  line-height: 1.28;
+  letter-spacing: -0.012em;
   margin-top: 0;
-  margin-bottom: 0.5rem;
-  font-weight: 600;
-  color: #1a1a1a;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+  color: var(--ink-primary);
 }
 
 .post-content .chart-description {
-  color: #555;
-  font-size: 14px;
-  line-height: 1.4;
-  margin-bottom: 1rem;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  line-height: 1.52;
+  margin-bottom: 1.15rem;
+}
+
+.chart-section .table-scroll {
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.chart-section table {
+  font-size: 0.85rem;
+}
+
+.chart-section th,
+.chart-section td {
+  padding: 6px 10px;
 }
 
 .chart-sources {
-  font-size: 0.75rem;
-  color: #666;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
   margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid #e0e0e0;
-  line-height: 1.3;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  line-height: 1.45;
 }
 
 .chart-sources strong {
   font-weight: 600;
-  color: #333;
+  color: var(--ink-primary);
 }
 
 .chart-sources ul {
-  margin: 0.25rem 0 0 0;
-  padding-left: 1.5rem;
-  font-size: 0.75rem;
+  margin: 0.35rem 0 0 0;
+  padding-left: 1.4rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
 }
 
 .chart-sources li {
-  margin-bottom: 0.15rem;
-}
-
-/* Dark mode chart styles */
-@media (prefers-color-scheme: dark) {
-  .chart-section {
-    background-color: #2a2a2a;
-  }
-
-  .chart-section h3 {
-    color: #e0e0e0;
-  }
-
-  .post-content .chart-description {
-    color: #b0b0b0;
-  }
-
-  .chart-sources {
-    color: #b0b0b0;
-    border-top-color: #404040;
-  }
-
-  .chart-sources strong {
-    color: #e0e0e0;
-  }
+  margin-bottom: 0.2rem;
 }

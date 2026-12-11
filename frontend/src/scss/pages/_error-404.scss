@@ -13,43 +13,49 @@
 }
 
 .error-404-title {
-  font-size: 120px;
+  font-family: var(--font-serif);
+  font-size: clamp(5rem, 12vw, 7.5rem);
   font-weight: 700;
   // Darker gold on light backgrounds (5.2:1); brand gold in dark mode.
   color: #806b2b;
   margin: 0;
   line-height: 1;
+  letter-spacing: -0.04em;
 }
 
 .error-404-subtitle {
-  font-size: 32px;
-  font-weight: 600;
-  color: #333;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink-primary);
   margin: 20px 0;
 }
 
 .error-404-text {
-  font-size: 18px;
-  color: #666;
-  margin: 20px 0 40px;
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+  margin: 16px 0 36px;
   line-height: 1.6;
 }
 
 .error-404-actions {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   justify-content: center;
-  margin-bottom: 60px;
+  margin-bottom: 48px;
   flex-wrap: wrap;
 }
 
 .error-404-button {
-  padding: 14px 28px;
-  font-size: 16px;
-  font-weight: 500;
-  border-radius: 6px;
+  padding: 12px 26px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
   display: inline-block;
 }
 
@@ -83,15 +89,15 @@
 }
 
 .error-404-suggestions {
-  margin-top: 40px;
-  padding-top: 40px;
-  border-top: 1px solid #e0e0e0;
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .error-404-suggestions h3 {
-  font-size: 20px;
-  color: #333;
-  margin-bottom: 20px;
+  font-size: 1.1rem;
+  color: var(--ink-primary);
+  margin-bottom: 18px;
 }
 
 .error-404-suggestions ul {
@@ -99,7 +105,7 @@
   padding: 0;
   margin: 0;
   display: flex;
-  gap: 24px;
+  gap: 12px 24px;
   justify-content: center;
   flex-wrap: wrap;
 }
@@ -111,10 +117,11 @@
 .error-404-suggestions a {
   color: var(--prose-link);
   text-decoration: none;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .error-404-suggestions a:hover {
   text-decoration: underline;
+  text-underline-offset: 0.15em;
 }

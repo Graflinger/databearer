@@ -6,66 +6,115 @@ pagination:
   reverse: true
 ---
 
+{%- macro topicLabel(slug) -%}
+  {%- if slug == 'energie' -%}Energie{%- elif slug == 'wirtschaft' -%}Wirtschaft{%- elif slug == 'politik-und-gesellschaft' -%}Politik &amp; Gesellschaft{%- else -%}{{ slug }}{%- endif -%}
+{%- endmacro -%}
+
 <section class="blog-grid">
   {%- if header %}
-    <h1>
-      {{ header }}
-    </h1>
+    <header class="listing-header">
+      {%- if eyebrow %}
+        <p class="eyebrow">{{ eyebrow }}</p>
+      {%- elif isTopicPage %}
+        <p class="eyebrow">Thema</p>
+      {%- endif %}
+      <h1>{{ header }}</h1>
+      {%- if intro %}
+        <p class="topic-intro">{{ intro }}</p>
+      {%- endif %}
+    </header>
   {%- endif %}
-  {%- if intro %}
-    <p class="topic-intro">{{ intro }}</p>
-  {%- endif %}
-  {% if showElectricityDashboard and pagination.pageNumber == 0 %}
+
+  {%- set hasLead = useFullCard and pagination.pageNumber == 0 and pagination.items.length > 0 -%}
+
+  {%- if showElectricityDashboard and pagination.pageNumber == 0 and not hasLead %}
     <a class="electricity-discovery" href="/dashboards/strom/">
-      <span>Dashboard / Deutschland</span>
-      <h2>Ein Tag im Stromnetz <span aria-hidden="true">↗</span></h2>
-      <p>Strommix, Netzlast und Börsenpreis: der letzte vollständige Tag, 7 oder 30 Tage.</p>
+      <div class="electricity-discovery-body">
+        <span>Live-Dashboard · Deutschland</span>
+        <h2>Strom in Deutschland <span aria-hidden="true">↗</span></h2>
+        <p>Strommix, Netzlast und Börsenpreise: Jahresverläufe seit 2015 sowie der letzte Tag, 7 oder 30 Tage.</p>
+      </div>
+      <span class="electricity-discovery-cta" aria-hidden="true">Dashboard öffnen →</span>
     </a>
-  {% endif %}
+  {%- endif %}
+
+  {%- if hasLead %}
+    {%- set leadPost = pagination.items[0] -%}
+    <a href="{{ leadPost.url }}" class="blog-card-link blog-card-lead-link">
+      <article class="blog-card blog-card-lead">
+        {%- if leadPost.data.image %}
+          <div class="blog-card-image-lead">
+            {% responsiveImage leadPost.data.image, '', 'full', true %}
+          </div>
+        {%- endif %}
+        <div class="blog-card-content">
+          {%- if leadPost.data.topic and leadPost.data.topic.length > 0 %}
+            <p class="blog-card-eyebrow">
+              {%- for t in leadPost.data.topic -%}{{ topicLabel(t) }}{% if not loop.last %} · {% endif %}{%- endfor -%}
+            </p>
+          {%- endif %}
+          <h2>{{ leadPost.data.title }}</h2>
+          <p class="post-excerpt">{{ leadPost.data.excerpt }}</p>
+          <div class="blog-card-footer">
+            <p class="post-date">{{ leadPost.data.date | localDate(site.locale) }}</p>
+            <span class="blog-card-cta" aria-hidden="true">Artikel lesen →</span>
+          </div>
+        </div>
+      </article>
+    </a>
+
+    {%- if showElectricityDashboard %}
+      <a class="electricity-discovery" href="/dashboards/strom/">
+        <div class="electricity-discovery-body">
+          <span>Live-Dashboard · Täglich aktualisiert</span>
+          <h2>Strom in Deutschland <span aria-hidden="true">↗</span></h2>
+          <p>Strommix, Erneuerbarenanteil, Netzlast und Börsenpreise im Überblick – tagesaktuell und historisch seit 2015.</p>
+        </div>
+        <span class="electricity-discovery-cta" aria-hidden="true">Dashboard öffnen →</span>
+      </a>
+    {%- endif %}
+  {%- endif %}
+
   <div class="grid">
     {%- for post in pagination.items %}
-      <a href="{{ post.url }}" class="blog-card-link">
-        {%- if post.data.fullWidthCard and useFullCard %}
-          <article class="blog-card blog-card-full">
+      {%- if not (hasLead and loop.first) %}
+        <a href="{{ post.url }}" class="blog-card-link">
+          <article class="blog-card blog-card-vertical">
             {%- if post.data.image %}
-              <div class="blog-card-image-full">
-                {% responsiveImage post.data.image, '', 'full', loop.first %}
+              <div class="blog-card-image-card">
+                {% responsiveImage post.data.image, '', 'card', (not hasLead and loop.first) %}
               </div>
             {%- endif %}
             <div class="blog-card-content">
+              {%- if post.data.topic and post.data.topic.length > 0 %}
+                <p class="blog-card-eyebrow">
+                  {%- for t in post.data.topic -%}{{ topicLabel(t) }}{% if not loop.last %} · {% endif %}{%- endfor -%}
+                </p>
+              {%- endif %}
               <h2>{{ post.data.title }}</h2>
               <p class="post-excerpt">{{ post.data.excerpt }}</p>
               <p class="post-date">{{ post.data.date | localDate(site.locale) }}</p>
             </div>
           </article>
-        {%- else %}
-          <article class="blog-card blog-card-horizontal">
-            {%- if post.data.image %}
-              <div class="blog-card-image-small">
-                {% responsiveImage post.data.image, '', 'card', loop.first %}
-              </div>
-            {%- endif %}
-            <div class="blog-card-content">
-              <h2>{{ post.data.title }}</h2>
-              <p class="post-excerpt">{{ post.data.excerpt }}</p>
-              <p class="post-date">{{ post.data.date | localDate(site.locale) }}</p>
-            </div>
-          </article>
-        {%- endif %}
-      </a>
+        </a>
+      {%- endif %}
     {%- endfor %}
   </div>
 
   {%- if pagination.href.previous or pagination.href.next and not disablePagination %}
-    <nav class="pagination">
+    <nav class="pagination" aria-label="Seitennavigation">
       {%- if pagination.href.previous %}
         <a href="{{ pagination.href.previous }}" class="pagination-link">← Neuere Beiträge</a>
+      {%- else %}
+        <span></span>
       {%- endif %}
 
       <span class="pagination-info">Seite {{ pagination.pageNumber + 1 }} von {{ pagination.pages.length }}</span>
 
       {%- if pagination.href.next %}
         <a href="{{ pagination.href.next }}" class="pagination-link">Ältere Beiträge →</a>
+      {%- else %}
+        <span></span>
       {%- endif %}
     </nav>
   {%- endif %}

@@ -8,6 +8,10 @@
 /assets/images/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Self-hosted WOFF2 fonts rarely change.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /search.json
   X-Robots-Tag: noindex
 
