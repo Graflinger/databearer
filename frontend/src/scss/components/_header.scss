@@ -1,8 +1,9 @@
-/* Header */
+/* Header / Editorial Masthead */
 .site-header {
-  border-bottom: 1px solid #e0e0e0;
-  padding: 20px 0;
-  background-color: #fff;
+  border-top: 3px solid var(--brand-gold);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 14px 0 12px;
+  background-color: var(--surface-page);
   position: relative;
 }
 
@@ -13,14 +14,21 @@
   position: relative;
 }
 
+.logo {
+  max-width: calc(100% - 96px);
+}
+
 .logo a {
-  display: block;
-  transition: opacity 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.2s ease;
 }
 
 .logo-image {
-  height: 80px;
+  height: 58px;
   width: auto;
+  max-width: 100%;
+  object-fit: contain;
   display: block;
   overflow: visible;
 

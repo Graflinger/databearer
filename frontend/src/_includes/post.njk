@@ -2,17 +2,18 @@
 layout: base.njk
 ---
 
+{%- macro topicLabel(slug) -%}
+  {%- if slug == 'energie' -%}Energie{%- elif slug == 'wirtschaft' -%}Wirtschaft{%- elif slug == 'politik-und-gesellschaft' -%}Politik &amp; Gesellschaft{%- else -%}{{ slug }}{%- endif -%}
+{%- endmacro -%}
+
 {%- if topic and topic.length > 0 %}
     <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol>
             <li>
-                <a href="/">Home</a>
+                <a href="/">Startseite</a>
             </li>
             <li>
-                <a href="/themen/{{ topic[0] }}/">
-                    {% if topic[0] == 'energie' %}Energie{% elif topic[0] == 'wirtschaft' %}Wirtschaft{% elif topic[0] == 'politik-und-gesellschaft' %}Politik & Gesellschaft{% else %}{{ topic[0] }}
-                    {% endif %}
-                </a>
+                <a href="/themen/{{ topic[0] }}/">{{ topicLabel(topic[0]) }}</a>
             </li>
             <li aria-current="page">{{ title }}</li>
         </ol>
@@ -20,41 +21,41 @@ layout: base.njk
 {%- endif %}
 
 <article class="post-content">
-
-    <h1>{{ title }}</h1>
-    <p>
-        {{ excerpt }}
-    </p>
-
-    <div class="post-meta">
-        <span class="post-author">Von <a href="/about/" rel="author">{{ site.author }}</a></span>
-        <time class="post-published" datetime="{{ date | htmlDateString }}">
-            Veröffentlicht: {{ date | localDate(site.locale) }}
-        </time>
-        {%- if lastUpdated %}
-            <time class="post-updated" datetime="{{ lastUpdated | htmlDateString }}">
-            Aktualisiert: {{ lastUpdated | localDate(site.locale) }}
-            </time>
+    <header class="post-header">
+        {%- if topic and topic.length > 0 %}
+            <p class="post-topics">
+                {%- for topicItem in topic %}
+                    <a href="/themen/{{ topicItem }}/" class="post-topic-link">{{ topicLabel(topicItem) }}</a>
+                {%- endfor %}
+            </p>
         {%- endif %}
-    </div>
 
-    {%- if image %}
-        <div class="post-header-image">
-            {% responsiveImage image, imageAlt or '', 'hero', true %}
-            {%- if imageText %}
-                <p class="image-caption">{{ imageText }}</p>
+        <h1>{{ title }}</h1>
+
+        {%- if excerpt %}
+            <p class="post-lead">{{ excerpt }}</p>
+        {%- endif %}
+
+        <div class="post-meta">
+            <span class="post-author">Von <a href="/about/" rel="author">{{ site.author }}</a></span>
+            <time class="post-published" datetime="{{ date | htmlDateString }}">
+                Veröffentlicht am {{ date | localDate(site.locale) }}
+            </time>
+            {%- if lastUpdated %}
+                <time class="post-updated" datetime="{{ lastUpdated | htmlDateString }}">
+                    Aktualisiert am {{ lastUpdated | localDate(site.locale) }}
+                </time>
             {%- endif %}
         </div>
-    {%- endif %}
+    </header>
 
-    {%- if topic and topic.length > 0 %}
-        <p class="post-topics">
-            {%- for topicItem in topic %}
-                <a href="/themen/{{ topicItem }}/" class="post-topic-link">
-                    {% if topicItem == 'energie' %}Energie{% elif topicItem == 'wirtschaft' %}Wirtschaft{% elif topicItem == 'politik-und-gesellschaft' %}Politik & Gesellschaft{% else %}{{ topicItem }}{% endif %}
-                </a>
-            {%- endfor %}
-        </p>
+    {%- if image %}
+        <figure class="post-header-image">
+            {% responsiveImage image, imageAlt or '', 'hero', true %}
+            {%- if imageText %}
+                <figcaption class="image-caption">{{ imageText }}</figcaption>
+            {%- endif %}
+        </figure>
     {%- endif %}
 
     {{ content | safe }}
@@ -62,20 +63,26 @@ layout: base.njk
 
 {%- set relatedPostsList = collections | relatedPosts(page, topic) %}
 {%- if relatedPostsList.length > 0 %}
-    <section class="related-posts">
-        <div class="container">
-            <h2 class="related-posts-title">Verwandte Beiträge</h2>
+    <section class="related-posts" aria-labelledby="related-posts-heading">
+        <div class="related-posts-inner">
+            <p class="eyebrow">Weiterlesen</p>
+            <h2 class="related-posts-title" id="related-posts-heading">Verwandte Beiträge</h2>
             <div class="related-posts-grid">
                 {%- for post in relatedPostsList %}
                     <a href="{{ post.url }}" class="blog-card-link">
-                        <article class="blog-card blog-card-horizontal">
+                        <article class="blog-card blog-card-vertical">
                             {%- if post.data.image %}
-                                <div class="blog-card-image-small">
+                                <div class="blog-card-image-card">
                                     {% responsiveImage post.data.image, '', 'card', false %}
                                 </div>
                             {%- endif %}
                             <div class="blog-card-content">
-                                <h2>{{ post.data.title }}</h2>
+                                {%- if post.data.topic and post.data.topic.length > 0 %}
+                                    <p class="blog-card-eyebrow">
+                                        {%- for t in post.data.topic -%}{{ topicLabel(t) }}{% if not loop.last %} · {% endif %}{%- endfor -%}
+                                    </p>
+                                {%- endif %}
+                                <h3>{{ post.data.title }}</h3>
                                 <p class="post-excerpt">{{ post.data.excerpt }}</p>
                                 <p class="post-date">{{ post.data.date | localDate(site.locale) }}</p>
                             </div>

@@ -100,10 +100,12 @@ function buildScatterChart(data, options = {}) {
     return {
       textColor: dark ? '#e0e0e0' : '#333333',
       defaultColors: dark
-        ? ['#73c0de', '#fac858', '#ee6666', '#91cc75', '#9a60b4', '#ea7ccc']
-        : ['#5470c6', '#e6a23c', '#d9534f', '#3ba272', '#73c0de', '#9a60b4'],
-      axisLineColor: dark ? '#6e7079' : '#cccccc',
-      splitLineColor: dark ? '#3a3a3a' : '#e0e0e0'
+        ? ['#6ab4cc', '#d9c176', '#e0936e', '#8cc7a7', '#9aa7b8', '#b79ac4']
+        : ['#1f4e5f', '#c4ad61', '#bc6c4a', '#376c56', '#64748b', '#7c5c86'],
+      axisLineColor: dark ? '#4a4a45' : '#cfcbb9',
+      splitLineColor: dark ? '#333330' : '#e5e3dc',
+      tooltipBg: dark ? 'rgba(34, 34, 32, 0.96)' : 'rgba(255, 255, 255, 0.97)',
+      tooltipBorder: dark ? '#4a4a45' : '#d8d5c9'
     };
   };
 
@@ -150,12 +152,17 @@ function buildScatterChart(data, options = {}) {
         label: { enabled: !hasAuthoredLabel }
       },
       backgroundColor: 'transparent',
+      textStyle: {
+        fontFamily: "'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+      },
       title: ${title ? `{ text: ${JSON.stringify(title)}, left: 'center', textStyle: { color: colors.textColor } }` : 'undefined'},
       tooltip: {
         trigger: 'item',
-        backgroundColor: isDarkMode() ? 'rgba(50, 50, 50, 0.9)' : 'rgba(255, 255, 255, 0.9)',
-        borderColor: colors.axisLineColor,
-        textStyle: { color: colors.textColor },
+        backgroundColor: colors.tooltipBg,
+        borderColor: colors.tooltipBorder,
+        borderWidth: 1,
+        padding: [10, 14],
+        textStyle: { color: colors.textColor, fontSize: 13 },
         formatter: (params) => {
           const [x, y, label] = params.value;
           const head = label ? label + ' (' + params.seriesName + ')' : params.seriesName;

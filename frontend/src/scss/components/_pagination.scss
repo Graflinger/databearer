@@ -3,8 +3,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 30px 0;
-  border-top: 1px solid #e0e0e0;
+  padding: 28px 0 12px;
+  margin-top: 40px;
+  border-top: 1px solid var(--border-subtle);
 }
 
 // Dark text on gold in both colour schemes (9.8:1, hover 7.9:1). No generic
@@ -13,9 +14,11 @@
   padding: 10px 20px;
   background-color: #d9c176;
   color: #1a1a1a;
+  font-size: 0.9rem;
+  font-weight: 600;
   text-decoration: none;
-  border-radius: 4px;
-  transition: background-color 0.3s ease;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease;
 }
 
 .pagination-link:hover {
@@ -28,6 +31,7 @@
 }
 
 .pagination-info {
-  color: #666;
-  font-size: 14px;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }

@@ -6,17 +6,18 @@ excludeFromSitemap: true
 ---
 
 <div class="search-container">
+  <p class="eyebrow">Archiv &amp; Dashboards</p>
   <h1>Suche</h1>
 
   <form id="search-form" role="search" action="/suche/" method="get">
-    <label for="search-input">Artikel und Dashboards durchsuchen</label>
+    <label for="search-input" class="search-label">Artikel und Dashboards durchsuchen</label>
     <div class="search-box">
       <input
         type="search"
         id="search-input"
         name="q"
         aria-describedby="search-status"
-        placeholder="Suchbegriff eingeben..."
+        placeholder="z. B. Windkraft, Strompreis, Batteriespeicher …"
         autocomplete="off"
       >
       <button id="search-button" type="submit" aria-label="Suchen">

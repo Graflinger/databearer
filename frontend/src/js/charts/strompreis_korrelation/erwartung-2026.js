@@ -12,19 +12,22 @@
   // Detect dark mode
   const isDarkMode = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-  // Get theme colors
+  // Get theme colors (Databearer editorial palette)
   const getThemeColors = () => {
     const dark = isDarkMode();
     const defaultColors = dark
-      ? ['#73c0de', '#91cc75', '#fac858', '#ee6666', '#9a60b4', '#ea7ccc']
-      : ['#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272'];
+      ? ['#6ab4cc', '#d9c176', '#e0936e', '#8cc7a7', '#9aa7b8', '#b79ac4']
+      : ['#1f4e5f', '#c4ad61', '#bc6c4a', '#376c56', '#64748b', '#7c5c86'];
 
     return {
       textColor: dark ? '#e0e0e0' : '#333333',
+      mutedTextColor: dark ? '#b0b0b0' : '#595959',
       backgroundColor: dark ? 'transparent' : 'transparent',
       defaultColors: defaultColors,
-      axisLineColor: dark ? '#6e7079' : '#cccccc',
-      splitLineColor: dark ? '#3a3a3a' : '#e0e0e0'
+      axisLineColor: dark ? '#4a4a45' : '#cfcbb9',
+      splitLineColor: dark ? '#333330' : '#e5e3dc',
+      tooltipBg: dark ? 'rgba(34, 34, 32, 0.96)' : 'rgba(255, 255, 255, 0.97)',
+      tooltipBorder: dark ? '#4a4a45' : '#d8d5c9'
     };
   };
 
@@ -33,7 +36,7 @@
 
     const colors = getThemeColors();
     const xData = ["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09"];
-    const seriesData = [{"key":"Strompreis_EUR_MWh","name":"Strompreis","data":[110.09,96.58,99.29,78.52,97.54,109.52,105.45,126.89,144.82],"color":"#5470c6"},{"key":"Erwartet_EUR_MWh","name":"Erwartet nach 2023–2025","data":[98.56,92.8,101.84,82.34,84.13,77.95,85.31,95.99,113.91],"color":"#9e9e9e"},{"key":"Gaspreis_EUR_MWh","name":"Gaspreis TTF","data":[34.18,32.44,52.87,44.92,47.27,44.94,53.97,62.13,75.34],"color":"#e6a23c"}];
+    const seriesData = [{"key":"Strompreis_EUR_MWh","name":"Strompreis","data":[110.09,96.58,99.29,78.52,97.54,109.52,105.45,126.89,144.82],"color":"#1f4e5f"},{"key":"Erwartet_EUR_MWh","name":"Erwartet nach 2023–2025","data":[98.56,92.8,101.84,82.34,84.13,77.95,85.31,95.99,113.91],"color":"#8c8a82"},{"key":"Gaspreis_EUR_MWh","name":"Gaspreis TTF","data":[34.18,32.44,52.87,44.92,47.27,44.94,53.97,62.13,75.34],"color":"#bc6c4a"}];
 
     const option = {
       aria: {
@@ -44,13 +47,19 @@
         }
       },
       backgroundColor: colors.backgroundColor,
+      textStyle: {
+        fontFamily: "'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+      },
       title: undefined,
       tooltip: {
         trigger: 'axis',
-        backgroundColor: isDarkMode() ? 'rgba(50, 50, 50, 0.9)' : 'rgba(255, 255, 255, 0.9)',
-        borderColor: colors.axisLineColor,
+        backgroundColor: colors.tooltipBg,
+        borderColor: colors.tooltipBorder,
+        borderWidth: 1,
+        padding: [10, 14],
         textStyle: {
-          color: colors.textColor
+          color: colors.textColor,
+          fontSize: 13
         }
       },
       legend: {
@@ -111,7 +120,7 @@
         type: 'line',
         smooth: false,
         lineStyle: {
-          width: 2,
+          width: 2.5,
           color: series.color || colors.defaultColors[index % colors.defaultColors.length]
         },
         itemStyle: {

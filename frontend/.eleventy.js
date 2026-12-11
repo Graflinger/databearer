@@ -49,6 +49,9 @@ module.exports = function (eleventyConfig) {
   // Copy the CSS directory to output
   eleventyConfig.addPassthroughCopy('src/css');
 
+  // Copy self-hosted fonts to output
+  eleventyConfig.addPassthroughCopy('src/fonts');
+
   // Add HTML base plugin to manage base URLs
   eleventyConfig.addPlugin(HtmlBasePlugin);
 

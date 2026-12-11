@@ -1,52 +1,63 @@
-/* Single Post - Modern Minimalist Style */
+/* Single Post — Editorial Data Journalism Style */
 .post-content {
   --post-text: #374151;
-  --table-line: #e0e0e0;
-  --table-head: #f3f4f6;
-  --table-muted: #595959;
-  max-width: 680px;
+  --table-line: var(--border-subtle);
+  --table-head: var(--surface-elevated);
+  --table-muted: var(--ink-muted);
+  max-width: 720px;
   margin: 0 auto;
-  padding: 10px 15px;
-  background-color: #fff;
+  padding: 20px 20px 12px;
+  background-color: var(--surface-page);
   color: var(--post-text);
 }
 
+.post-header {
+  margin-bottom: 28px;
+}
+
 .post-header-image {
-  margin: 0 0 30px 0;
+  margin: 0 0 36px 0;
+}
+
+.post-header-image picture,
+.post-header-image img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .post-header-image img {
-  width: 120%;
-  height: auto;
-  margin: 0 -10%;
-  border-radius: 8px;
-  display: block;
+  border-radius: var(--radius-md);
   margin-bottom: 10px;
 }
 
 .image-caption {
-  width: 120%;
-  margin: 0 -10%;
-  color: #666;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
   font-style: italic;
-  text-align: center;
+  text-align: left;
   line-height: 1.5;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .post-content .image-caption {
-  font-size: 14px;
-  font-weight: 300;
+  font-size: 0.85rem;
+  font-weight: 400;
 }
 
 .post-meta {
-  margin-bottom: 30px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #e0e0e0;
+  margin-top: 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
   display: flex;
-  gap: 20px;
+  gap: 8px 20px;
   flex-wrap: wrap;
-  font-size: 14px;
-  color: #666;
+  align-items: center;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
 }
 
 .post-meta time {
@@ -54,23 +65,24 @@
 }
 
 .post-published {
-  color: #666;
+  color: var(--ink-muted);
 }
 
 .post-updated {
   color: var(--prose-link);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .post-content h1 {
-  font-family: var(--font-family);
-  font-size: 32px;
-  line-height: 1.2;
-  margin-bottom: 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.14;
+  margin-bottom: 16px;
   margin-top: 0;
   font-weight: 700;
-  letter-spacing: -1px;
-  color: #1a1a1a;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  text-wrap: balance;
 }
 
 // Long compound words must wrap rather than widen narrow article viewports.
@@ -80,46 +92,65 @@
   overflow-wrap: anywhere;
 }
 
+.post-content .post-lead {
+  font-family: var(--font-sans);
+  font-size: 1.18rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+  margin-bottom: 0;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
 .post-content h2 {
-  font-family: var(--font-family);
-  font-size: 24px;
-  margin-top: 0px;
-  margin-bottom: 8px;
-  font-weight: 600;
-  letter-spacing: -0.5px;
-  color: #1a1a1a;
+  font-family: var(--font-serif);
+  font-size: clamp(1.48rem, 2.5vw, 1.85rem);
+  line-height: 1.24;
+  margin-top: 2.75rem;
+  margin-bottom: 0.85rem;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  color: var(--ink-primary);
+  text-wrap: balance;
 }
 
 .post-content h3 {
-  font-family: var(--font-family);
-  font-size: 24px;
-  margin-top: 0px;
-  margin-bottom: 8px;
-  font-weight: 600;
-  letter-spacing: -0.5px;
-  color: #1a1a1a;
+  font-family: var(--font-sans);
+  font-size: 1.22rem;
+  line-height: 1.35;
+  margin-top: 2rem;
+  margin-bottom: 0.65rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
 }
 
 .post-content p {
   font-family: var(--font-family);
-  font-size: 18px;
-  line-height: 1.8;
-  margin-bottom: 15px;
+  font-size: 1.075rem;
+  line-height: 1.72;
+  margin-bottom: 1.25rem;
   color: inherit;
+  text-wrap: pretty;
+}
+
+.post-content strong {
+  color: var(--ink-primary);
+  font-weight: 600;
 }
 
 .post-content ul,
 .post-content ol {
   font-family: var(--font-family);
-  font-size: 18px;
-  line-height: 1.8;
-  margin-bottom: 28px;
-  padding-left: 28px;
+  font-size: 1.075rem;
+  line-height: 1.72;
+  margin-bottom: 1.5rem;
+  padding-left: 1.65rem;
   color: inherit;
 }
 
 .post-content li {
-  margin-bottom: 12px;
+  margin-bottom: 0.6rem;
   color: inherit;
 }
 
@@ -127,29 +158,63 @@
   color: inherit;
 }
 
+.post-content blockquote {
+  margin: 2rem 0;
+  padding: 1rem 1.35rem;
+  border-left: 3px solid var(--brand-gold);
+  background-color: var(--surface-subtle);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--ink-primary);
+}
+
+.post-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.post-content hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: 2.5rem 0;
+}
+
+.post-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background-color: var(--surface-elevated);
+  color: var(--ink-primary);
+}
+
 // Topic tags are separate links: pills instead of one continuous underlined phrase.
 .post-content .post-topics {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0 0 24px;
-  font-size: 14px;
-  line-height: 1.4;
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  line-height: 1.3;
 }
 
 .post-topics .post-topic-link {
   display: inline-block;
   padding: 4px 12px;
-  border: 1px solid #c4ad61;
+  border: 1px solid var(--brand-gold);
   border-radius: 999px;
   color: var(--prose-link);
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-decoration: none;
   transition: background-color 0.2s ease;
 }
 
 .post-topics .post-topic-link:hover {
-  background-color: rgba(196, 173, 97, 0.15);
+  background-color: var(--brand-accent-tint);
 }
 
 /* Article tables: compact numeric evidence with row headers (th[scope='row']). */
@@ -157,15 +222,15 @@
   width: 100%;
   margin: 0 0 24px;
   border-collapse: collapse;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 0.92rem;
+  line-height: 1.48;
 }
 
 .post-content caption {
   caption-side: top;
   padding: 0 0 8px;
   color: var(--table-muted);
-  font-size: 14px;
+  font-size: 0.825rem;
   text-align: left;
 }
 
@@ -179,7 +244,9 @@
 .post-content thead th {
   background-color: var(--table-head);
   border-bottom-width: 2px;
+  border-bottom-color: var(--border-strong);
   font-weight: 600;
+  font-size: 0.825rem;
   text-align: right;
   vertical-align: bottom;
 }
@@ -227,7 +294,7 @@
 // reads as belonging to the table, not as body text.
 .post-content .table-note {
   margin: 0 0 24px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.45;
   color: var(--table-muted);
 }
@@ -257,6 +324,7 @@
     font-weight: 600;
     line-height: 1.5;
     padding: 0.25rem;
+    color: var(--ink-primary);
   }
 
   > summary:hover {
@@ -275,33 +343,37 @@
   }
 
   h3 {
-    font-size: 19px;
+    font-size: 1.15rem;
     margin: 1.5rem 0 0.75rem;
   }
 
   // Table notes keep their own smaller size inside disclosures.
-  p:not(.table-note), ul, ol {
-    font-size: 16px;
-    line-height: 1.7;
+  p:not(.table-note),
+  ul,
+  ol {
+    font-size: 0.975rem;
+    line-height: 1.65;
   }
 
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.5;
     font-variant-numeric: tabular-nums;
     margin-bottom: 1rem;
   }
 
-  th, td {
+  th,
+  td {
     padding: 0.65rem 0.5rem;
     border-bottom: 1px solid var(--table-line);
     text-align: right;
     vertical-align: top;
   }
 
-  th:first-child, td:first-child {
+  th:first-child,
+  td:first-child {
     text-align: left;
     padding-left: 0;
   }
@@ -313,18 +385,16 @@
 }
 
 .post-content iframe {
-  margin: 40px 0;
+  margin: 32px 0;
 }
 
 .post-content img,
 .post-content .logo-image {
-  width: 120%;
+  width: 100%;
   height: auto;
-  margin: 0 -10%;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .post-content figure {
-  margin: 40px 0;
-  text-align: center;
+  margin: 28px 0;
 }

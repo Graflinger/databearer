@@ -1,18 +1,15 @@
-:root {
-  --prose-link: #705815;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --prose-link: #d9c176;
-  }
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
   font-family: var(--font-family);
   line-height: 1.6;
-  color: #333;
-  background-color: #fff;
+  color: var(--ink-body);
+  background-color: var(--surface-page);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
 // Links use the accessible link colour but no underline by default: cards, topic
@@ -31,9 +28,26 @@ a {
   color: var(--prose-link);
   text-decoration: underline;
   text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+.post-content :where(p, li, td, th, dd, dt, blockquote, figcaption, caption) a:hover,
+.post-meta a:hover,
+.chart-sources a:hover,
+.search-fallback a:hover {
+  text-decoration-thickness: 2px;
 }
 
 a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--prose-link);
 }

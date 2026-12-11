@@ -1,4 +1,64 @@
 :root {
-  --font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* Typography */
+  --font-sans:
+    'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-family: var(--font-sans);
+
+  /* Surfaces */
+  --surface-page: #ffffff;
+  --surface-subtle: #faf9f6;
+  --surface-elevated: #f1efe8;
+  --surface-card: #ffffff;
+
+  /* Ink */
+  --ink-primary: #1a1a1a;
+  --ink-heading: #333;
+  --ink-body: #374151;
+  --ink-secondary: #4a4a46;
+  --ink-muted: #595959;
+  --ink-subtle: #666666;
+
+  /* Lines & Borders */
+  --border-subtle: #e5e3dc;
+  --border-strong: #cfcbb9;
+
+  /* Brand Identity */
+  --brand-gold: #c4ad61;
+  --brand-gold-soft: #d9c176;
+  --prose-link: #705815;
+  --brand-accent-tint: rgba(196, 173, 97, 0.14);
+
+  /* Geometry & Elevation */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --shadow-sm: 0 1px 2px rgba(26, 26, 26, 0.05);
+  --shadow-md: 0 10px 28px rgba(26, 26, 26, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-page: #181817;
+    --surface-subtle: #222220;
+    --surface-elevated: #2e2e2b;
+    --surface-card: #20201e;
+
+    --ink-primary: #e0e0e0;
+    --ink-heading: #e0e0e0;
+    --ink-body: #e0e0e0;
+    --ink-secondary: #c9c9c3;
+    --ink-muted: #b0b0b0;
+    --ink-subtle: #9e9e98;
+
+    --border-subtle: #333330;
+    --border-strong: #4a4a45;
+
+    --brand-gold: #c4ad61;
+    --brand-gold-soft: #d9c176;
+    --prose-link: #d9c176;
+    --brand-accent-tint: rgba(217, 193, 118, 0.14);
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
 }
