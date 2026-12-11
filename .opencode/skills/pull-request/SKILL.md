@@ -19,7 +19,9 @@ Data therefore appears only where it is cited properly: in the article, in the
 frozen data entity with its manifest, and in the topic's `docs/` file. The PR only
 points there.
 
-Use this skill together with `work-tracking` (tracker line, open-work row).
+Use this skill together with `work-tracking`. Work is tracked in a private GitHub
+Project; never copy its contents (status notes, next steps, ideas) or a
+`Tracker:` line into PR text.
 
 ## Rule: no data in PR text
 
@@ -42,7 +44,7 @@ sources:
 Allowed:
 
 - What changed technically: files and folders, number of charts, exporter,
-  validator, tests, tracker changes.
+  validator, tests.
 - Publisher names of the sources used, and that the licence check was done, with a
   link to the topic doc in the repository.
 - Check results that are not about source data: test, lint, build and SEO output
@@ -60,8 +62,6 @@ Write in German, keep it short:
 
 ```markdown
 ## Zusammenfassung
-
-Tracker: `<topic-id>`
 
 Artikelentwurf `frontend/src/posts/<year>/<slug>.md` (`draft: true`) zum Thema
 <topic in one sentence, no figures>. <n> Charts mit statischen Tabellen,

@@ -30,7 +30,7 @@ Combine this skill with:
 - `frontend-page` for Eleventy posts and frontmatter
 - `image-generation` if a blog card image is needed
 - `work-tracking` when creating the post's branch or PR, so that the topic appears
-  in `docs/open_work.md`
+  in the private GitHub Project
 - `pull-request` before writing a PR title, description or comment: PRs are public
   and must not contain data, figures or findings from the article
 
