@@ -32,7 +32,7 @@ Rows are sorted by ID so that parallel branches edit different lines.
 
 | ID | Type | Status | Branch | PR | Docs | Next step |
 | --- | --- | --- | --- | --- | --- | --- |
-| `editorial-ui-redesign` | chore | in progress | `feature/editorial-ui-redesign` | — | — | Review Phases 1–3 UI redesign (tokens, editorial typography, masthead, lead story + 2-column grid, article reading experience, and ECharts palette) in local demo, then commit and open PR. |
+| `editorial-ui-redesign` | chore | in review | `feature/editorial-ui-redesign` | [#67](https://github.com/Graflinger/databearer/pull/67) | — | Review and merge Phases 1–3 UI redesign, then promote to `releases/cloudflare`. |
 | `erneuerbare-wachstum` | story | in review | `feature/dashboard-erneuerbare-wachstum` | [#34](https://github.com/Graflinger/databearer/pull/34) | `docs/erneuerbare_wachstum.md` (on branch) | Review the article `/posts/2026/solar-boomt-wind-waechst/`. Merge `main` in (28 behind), then merge. |
 | `image-caption-ai-label` | chore | in review | `chore/image-caption-ai-label` | [#50](https://github.com/Graflinger/databearer/pull/50) | — | Review and merge. Captions are public, so add the PR to `release-promotion` after merging. |
 | `netzeingriffe` | story | in review | `feature/dashboard-netzeingriffe-stabilitaet` | [#33](https://github.com/Graflinger/databearer/pull/33) | `docs/netzeingriffe.md` (on branch) | Review the article `/posts/2026/netzeingriffe-netzstabilitaet/`. Merge `main` in (28 behind). Follow-up idea: the documented BNetzA SAIDI route. |
