@@ -1,6 +1,7 @@
 ---
 layout: supporting_sites
 title: Supporte mich
+description: Möglichkeiten, den unabhängigen Datenjournalismus von Databearer zu unterstützen – kostenlos über Social Media, Teilen oder Affiliate-Links.
 excludeFromSitemap: true
 ---
 
@@ -10,7 +11,7 @@ excludeFromSitemap: true
 
 # Supporte mich
 
-Mir ist wichtig, dass jeglicher Inhalt auf diesen Block für alle freizugänglich bleibt. Jedoch verursacht das Betreiben einer Website Kosten und zeitlichen Aufwand. Um das zu kompensieren, stelle ich hier eine Liste zur Verfügung, wie ich unterstützt werden kann. Werbung über Google AdSense ist derzeit deaktiviert. Hier sind auch mehrere Möglichkeiten mich ohne finanziellen Extraaufwand zu unterstützen.
+Mir ist wichtig, dass jeglicher Inhalt auf diesem Blog für alle freizugänglich bleibt. Jedoch verursacht das Betreiben einer Website Kosten und zeitlichen Aufwand. Um das zu kompensieren, stelle ich hier eine Liste zur Verfügung, wie ich unterstützt werden kann. Werbung über Google AdSense ist derzeit deaktiviert. Hier sind auch mehrere Möglichkeiten mich ohne finanziellen Extraaufwand zu unterstützen.
 Ich freu mich über jede Unterstützung - Vielen Dank!
 
 ## Gratis Möglichkeiten

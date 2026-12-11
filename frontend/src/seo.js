@@ -114,7 +114,8 @@ function metadata(data) {
   const url = absoluteUrl(page.url || '/', site.url);
   const title = (data.metaTitle || data.title || site.title) +
     (pagination?.pageNumber > 0 ? ` – Seite ${pagination.pageNumber + 1}` : '');
-  const description = data.metaDescription || data.excerpt || data.description || site.description;
+  const description = (data.metaDescription || data.excerpt || data.description || site.description) +
+    (pagination?.pageNumber > 0 ? ` (Seite ${pagination.pageNumber + 1})` : '');
   const isPost = data.isPost === true;
   // Data-driven: utility pages such as search and 404 declare `noindex: true`.
   const noindex = data.draft === true || data.noindex === true;
@@ -164,6 +165,9 @@ function metadata(data) {
     const crumbs = [{ name: 'Home', item: `${site.url}/` }];
     const topic = isPost && data.topic?.[0];
     if (topicNames[topic]) crumbs.push({ name: topicNames[topic], item: absoluteUrl(`/themen/${topic}/`, site.url) });
+    else if (page.url.startsWith('/dashboards/') && page.url !== '/dashboards/') {
+      crumbs.push({ name: 'Dashboards', item: absoluteUrl('/dashboards/', site.url) });
+    }
     crumbs.push({ name: title, item: url });
     structuredData.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: crumbs.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })) });

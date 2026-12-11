@@ -1,6 +1,7 @@
 ---
 layout: supporting_sites
 title: Über mich
+description: Über Stefan Graf und Databearer – datenbasierter Journalismus zu Energie, Wirtschaft und Gesellschaft mit offenem Quellcode und nachvollziehbaren Quellen.
 ---
 
 # Über mich

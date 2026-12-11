@@ -1,7 +1,9 @@
 ---
 title: "Der Gaspreis gibt den Takt vor: Was den Strompreis an der Börse seit 2019 bewegt"
+metaTitle: "Gaspreis & Erneuerbare: Was den Börsenstrompreis bewegt"
 date: 2026-10-05
 excerpt: "Seit 2019 folgt der Börsenstrompreis fast im Gleichschritt dem Gaspreis – und in ruhigen Jahren war Strom in Monaten mit viel Wind und Sonne deutlich billiger. 2026 passt nicht mehr ganz ins Muster: Seit Juni ist Strom teurer, als Gas und Erneuerbare erwarten lassen."
+metaDescription: "Seit 2019 folgt der deutsche Börsenstrompreis fast im Gleichschritt dem Gaspreis (r = 0,97), während Wind und Sonne in ruhigen Jahren preissenkend wirken."
 image: "/images/blog_card_images/2026/strompreis-gas-erneuerbare.png"
 imageText: "Solarpark, Windräder und ein konventionelles Kraftwerk, verbunden durch Hochspannungsleitungen (KI-generiert)"
 fullWidthCard: false

@@ -1,7 +1,9 @@
 ---
 title: "Windkraftausschreibungen 2026: Rekordnachfrage drückt den Preis auf 4,48 Cent"
+metaTitle: "Windkraftausschreibungen 2026: Rekordgebote, 4,48 Cent"
 date: 2026-12-10
 excerpt: "Im November 2026 fällt der Zuschlagswert für Windstrom an Land auf 4,48 ct/kWh – den tiefsten Stand seit Einführung der Genehmigungspflicht. Über das gesamte Jahr stieg die Gebotsmenge auf ein Rekordhoch von 25,35 Gigawatt, vergeben wurden aber nur knapp 11 Gigawatt."
+metaDescription: "Windkraftausschreibungen 2026: 25,35 GW Rekordgebote drücken den Zuschlagswert im November auf 4,48 ct/kWh – bei knapp 11 GW vergebener Leistung."
 image: "/images/blog_card_images/2026/windkraftausschreibungen-2026-bilanz.png"
 imageAlt: "Moderne Windenergieanlagen an Land in einer herbstlichen norddeutschen Landschaft unter spätnachmittäglichem Himmel"
 imageText: "Hoher Wettbewerb bei den Windkraftausschreibungen 2026: Rekordnachfrage und stark sinkende Zuschlagswerte"

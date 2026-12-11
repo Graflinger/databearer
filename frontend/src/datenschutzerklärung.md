@@ -1,6 +1,7 @@
 ---
 layout: supporting_sites
 title: Datenschutzerklärung
+description: Datenschutzerklärung von Databearer mit Informationen zum Hosting bei Cloudflare Pages, technischen Zugriffsdaten, Cookies und eingebetteten Inhalten.
 excludeFromSitemap: true
 ---
 
