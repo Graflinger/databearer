@@ -9,6 +9,9 @@ Unfinished work is tracked in the **private** GitHub Project `databearer`
 (owner `Graflinger`). This repository is public, so the tracker lives outside it.
 
 - Project: `gh project view 4 --owner Graflinger`
+- Use only project #4. The owner's other projects (#1 technical tasks, #2 content
+  ideas, #3 potential data sources) are personal: never read, edit or add to them
+  unless the user asks.
 - Never copy project contents (next steps, ideas, notes, plans) into repository
   files, PR titles/bodies, comments or commit messages.
 - GitHub is the source of truth for PR state; the project adds what PRs don't show:
