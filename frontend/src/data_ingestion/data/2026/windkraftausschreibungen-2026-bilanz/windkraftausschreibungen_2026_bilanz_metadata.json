@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "kind": "frozen_windkraftausschreibungen_2026_bilanz_article",
+  "methodology_version": "1.0.0",
+  "period": {
+    "first_round": "2017-05-01",
+    "last_round": "2026-11-01",
+    "rounds": 43,
+    "years": [
+      2017,
+      2026
+    ],
+    "complete_years": 10
+  },
+  "sources": {
+    "statistik_onshore": {
+      "name": "Bundesnetzagentur – Statistiken: Windenergieanlagen an Land – Ausschreibungen",
+      "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/_DL/Statistiken/Statistik_Onshore.xlsx?__blob=publicationFile",
+      "overview_url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/Wind_Onshore/BeendeteAusschreibungen/start.html",
+      "retrieved_on": "2026-12-10",
+      "coverage": "2017-05-01 to 2026-11-01 (43 EEG Wind rounds)",
+      "sha256": "48433ecf47d357c6b51b4a72214162996a9803528320ec4bf7e80a00dde75651",
+      "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+      "license_url": "https://www.govdata.de/dl-de/by-2-0",
+      "terms_url": "https://www.bundesnetzagentur.de/DE/Service/Impressum/start.html"
+    }
+  },
+  "files": {
+    "windkraft_2026_runden.csv": {
+      "sha256": "334893b2337b46ff94b14496155b180b6577dbba67eb8f06cd7840939b313b26",
+      "bytes": 4156,
+      "rows": 43,
+      "columns": [
+        "Gebotstermin",
+        "Jahr",
+        "Ausschreibungsvolumen_MW",
+        "Gebotsmenge_MW",
+        "Zuschlagsmenge_MW",
+        "Ausschreibungsvolumen_kW",
+        "Gebotsmenge_kW",
+        "Zuschlagsmenge_kW",
+        "Ueberzeichnung_Faktor",
+        "Hoechstwert_ct_kWh",
+        "Zuschlagswert_ct_kWh",
+        "Zuschlagswert_Min_ct_kWh",
+        "Zuschlagswert_Max_ct_kWh",
+        "Anzahl_Gebote",
+        "Anzahl_Zuschlaege"
+      ]
+    },
+    "windkraft_2026_jahre.csv": {
+      "sha256": "426e7551ef02d02405766f6583182abdf0e6fd233e090dfd2bb12a84f2c43ced",
+      "bytes": 760,
+      "rows": 10,
+      "columns": [
+        "Jahr",
+        "Runden",
+        "Ausschreibungsvolumen_GW",
+        "Gebotsmenge_GW",
+        "Zuschlagsmenge_GW",
+        "Ausschreibungsvolumen_kW",
+        "Gebotsmenge_kW",
+        "Zuschlagsmenge_kW",
+        "Ueberzeichnung_Faktor",
+        "Zuschlagswert_Gew_Mittel_ct_kWh"
+      ]
+    },
+    "windkraft_2026_bundeslaender.csv": {
+      "sha256": "602fea81e637681fbd8f34890fc2fbc8a32015a2f2c05479fec1aaad9ac8b618",
+      "bytes": 862,
+      "rows": 16,
+      "columns": [
+        "Bundesland",
+        "Zuschlagsmenge_2025_kW",
+        "Zuschlagsmenge_2026_kW",
+        "Zuschlagsmenge_2025_MW",
+        "Zuschlagsmenge_2026_MW",
+        "Anteil_2025_Prozent",
+        "Anteil_2026_Prozent"
+      ]
+    },
+    "windkraft_2026_regionen_chart.csv": {
+      "sha256": "a727ee3d68cb6633b421d1035d468cb1d1c01db457c270c4810671b24d03a4e6",
+      "bytes": 429,
+      "rows": 7,
+      "columns": [
+        "Region",
+        "Region_Lang",
+        "Zuschlagsmenge_2025_MW",
+        "Zuschlagsmenge_2026_MW",
+        "Anteil_2025_Prozent",
+        "Anteil_2026_Prozent"
+      ]
+    }
+  }
+}
