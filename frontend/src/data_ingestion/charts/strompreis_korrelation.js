@@ -7,7 +7,7 @@ const MONTHLY = `${DIRECTORY}/strompreis_korrelation_monthly.csv`;
 const CORRELATIONS = `${DIRECTORY}/strompreis_korrelation_correlations.csv`;
 const CURRENT = `${DIRECTORY}/strompreis_korrelation_2026.csv`;
 // One color per period, reused in both scatterplots.
-const PERIOD_COLORS = ['#3ba272', '#d9534f', '#5470c6'];
+const PERIOD_COLORS = ['#376c56', '#bc6c4a', '#1f4e5f'];
 
 module.exports = [
   {
@@ -20,7 +20,7 @@ module.exports = [
     yAxisLabel: 'EUR/MWh',
     seriesKeys: ['Strompreis_EUR_MWh', 'Gaspreis_EUR_MWh'],
     seriesNames: ['Strompreis Day-Ahead DE-LU', 'Gaspreis TTF (Monatsmittel)'],
-    colors: ['#5470c6', '#e6a23c'],
+    colors: ['#1f4e5f', '#bc6c4a'],
     smooth: false,
   },
   {
@@ -75,7 +75,7 @@ module.exports = [
     allXAxisLabels: true,
     seriesKeys: ['Pearson_Erneuerbare', 'Pearson_Gas'],
     seriesNames: ['Erneuerbarenanteil', 'Gaspreis'],
-    colors: ['#3ba272', '#e6a23c'],
+    colors: ['#376c56', '#bc6c4a'],
   },
   {
     type: 'line',
@@ -87,7 +87,7 @@ module.exports = [
     yAxisLabel: 'EUR/MWh',
     seriesKeys: ['Strompreis_EUR_MWh', 'Erwartet_EUR_MWh', 'Gaspreis_EUR_MWh'],
     seriesNames: ['Strompreis', 'Erwartet nach 2023–2025', 'Gaspreis TTF'],
-    colors: ['#5470c6', '#9e9e9e', '#e6a23c'],
+    colors: ['#1f4e5f', '#8c8a82', '#bc6c4a'],
     smooth: false,
     narrowGridTop: '24%',
   },

@@ -1,0 +1,13 @@
+# Self-Hosted Web Fonts
+
+These variable WOFF2 fonts are hosted locally so Databearer loads typography with
+zero third-party requests (privacy/DSGVO-safe and offline-reproducible).
+
+- **Inter Variable** (`inter-latin-wght-normal.woff2`, `inter-latin-ext-wght-normal.woff2`)
+  - Author: Rasmus Andersson
+  - License: SIL Open Font License 1.1 (OFL-1.1)
+  - Source: `@fontsource-variable/inter`
+- **Newsreader Variable** (`newsreader-latin-opsz-normal.woff2`, `newsreader-latin-ext-opsz-normal.woff2`, `newsreader-latin-opsz-italic.woff2`, `newsreader-latin-ext-opsz-italic.woff2`)
+  - Author: Production Type
+  - License: SIL Open Font License 1.1 (OFL-1.1)
+  - Source: `@fontsource-variable/newsreader`

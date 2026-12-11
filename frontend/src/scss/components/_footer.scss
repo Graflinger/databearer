@@ -1,24 +1,48 @@
 /* Footer */
 .site-footer {
-  border-top: 1px solid #e0e0e0;
-  padding: 40px 0 20px;
-  background-color: #fafafa;
-  margin-top: 60px;
+  border-top: 1px solid var(--border-subtle);
+  padding: 48px 0 36px;
+  background-color: var(--surface-subtle);
+  margin-top: 72px;
+}
+
+.footer-brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.footer-brand-name {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+}
+
+.footer-tagline {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  max-width: 460px;
+  margin: 0 auto;
 }
 
 .footer-nav ul {
   display: flex;
-  gap: 30px;
+  gap: 10px 28px;
   list-style: none;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 .footer-nav a {
   text-decoration: none;
-  color: #666;
-  font-size: 14px;
-  transition: color 0.3s ease;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
 }
 
 .footer-nav a:hover {
@@ -26,8 +50,27 @@
 }
 
 .copyright {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   text-align: center;
-  // AA on the #fafafa footer (4.7:1).
-  color: #707070;
-  font-size: 14px;
+  color: var(--ink-subtle);
+  font-size: 0.825rem;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--prose-link);
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.github-link:hover {
+  opacity: 0.8;
 }

@@ -1,27 +1,42 @@
 /* Related Posts Section */
 .related-posts {
-  margin-top: 60px;
-  padding: 40px 0;
-  border-top: 2px solid #e0e0e0;
-  background-color: #fafafa;
+  margin-top: 64px;
+  padding: 44px 0 12px;
+  border-top: 2px solid var(--border-subtle);
+}
+
+.related-posts-inner {
+  max-width: 1072px;
+  margin: 0 auto;
+}
+
+.related-posts .eyebrow {
+  margin-bottom: 6px;
 }
 
 .related-posts-title {
-  font-size: 28px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
   font-weight: 700;
-  margin-bottom: 30px;
-  text-align: center;
-  color: #1a1a1a;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  color: var(--ink-primary);
 }
 
 .related-posts-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-  max-width: 900px;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .related-posts .blog-card {
   height: 100%;
+}
+
+.related-posts .blog-card h3 {
+  font-size: 1.15rem;
+}
+
+.related-posts .post-excerpt {
+  font-size: 0.875rem;
 }

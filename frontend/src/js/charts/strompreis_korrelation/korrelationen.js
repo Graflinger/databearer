@@ -12,19 +12,22 @@
   // Detect dark mode
   const isDarkMode = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-  // Get theme colors
+  // Get theme colors (Databearer editorial palette)
   const getThemeColors = () => {
     const dark = isDarkMode();
     const defaultColors = dark
-      ? ['#73c0de', '#91cc75', '#fac858', '#ee6666', '#9a60b4', '#ea7ccc']
-      : ['#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272'];
+      ? ['#6ab4cc', '#d9c176', '#e0936e', '#8cc7a7', '#9aa7b8', '#b79ac4']
+      : ['#1f4e5f', '#c4ad61', '#bc6c4a', '#376c56', '#64748b', '#7c5c86'];
 
     return {
       textColor: dark ? '#e0e0e0' : '#333333',
+      mutedTextColor: dark ? '#b0b0b0' : '#595959',
       backgroundColor: dark ? 'transparent' : 'transparent',
       defaultColors: defaultColors,
-      axisLineColor: dark ? '#6e7079' : '#cccccc',
-      splitLineColor: dark ? '#3a3a3a' : '#e0e0e0'
+      axisLineColor: dark ? '#4a4a45' : '#cfcbb9',
+      splitLineColor: dark ? '#333330' : '#e5e3dc',
+      tooltipBg: dark ? 'rgba(34, 34, 32, 0.96)' : 'rgba(255, 255, 255, 0.97)',
+      tooltipBorder: dark ? '#4a4a45' : '#d8d5c9'
     };
   };
 
@@ -33,7 +36,7 @@
 
     const colors = getThemeColors();
     const xData = ["2019–2025","2019–2020","2021–2022","2023–2025"];
-    const seriesData = [{"key":"Pearson_Erneuerbare","name":"Erneuerbarenanteil","data":[-0.1668,-0.9027,-0.0841,-0.8221],"color":"#3ba272"},{"key":"Pearson_Gas","name":"Gaspreis","data":[0.9722,0.7791,0.964,0.7515],"color":"#e6a23c"}];
+    const seriesData = [{"key":"Pearson_Erneuerbare","name":"Erneuerbarenanteil","data":[-0.1668,-0.9027,-0.0841,-0.8221],"color":"#376c56"},{"key":"Pearson_Gas","name":"Gaspreis","data":[0.9722,0.7791,0.964,0.7515],"color":"#bc6c4a"}];
     const stacked = false;
 
     const option = {
@@ -45,16 +48,22 @@
         }
       },
       backgroundColor: colors.backgroundColor,
+      textStyle: {
+        fontFamily: "'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+      },
       title: undefined,
       tooltip: {
         trigger: 'axis',
         axisPointer: {
           type: 'shadow'
         },
-        backgroundColor: isDarkMode() ? 'rgba(50, 50, 50, 0.9)' : 'rgba(255, 255, 255, 0.9)',
-        borderColor: colors.axisLineColor,
+        backgroundColor: colors.tooltipBg,
+        borderColor: colors.tooltipBorder,
+        borderWidth: 1,
+        padding: [10, 14],
         textStyle: {
-          color: colors.textColor
+          color: colors.textColor,
+          fontSize: 13
         }
       },
       legend: {
@@ -124,7 +133,8 @@
         type: 'bar',
         stack: stacked ? 'total' : undefined,
         itemStyle: {
-          color: series.color || colors.defaultColors[index % colors.defaultColors.length]
+          color: series.color || colors.defaultColors[index % colors.defaultColors.length],
+          borderRadius: stacked ? 0 : [3, 3, 0, 0]
         }
       })),
       grid: {

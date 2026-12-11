@@ -255,6 +255,7 @@ describe('SEO policy and metadata', () => {
     expect(rules.get('/suche/')).toEqual(new Map([['x-robots-tag', 'noindex, follow']]));
     expect(rules.get('/search.json')).toEqual(new Map([['x-robots-tag', 'noindex']]));
     expect(rules.get('/assets/images/*')).toEqual(new Map([['cache-control', 'public, max-age=31536000, immutable']]));
+    expect(rules.get('/fonts/*')).toEqual(new Map([['cache-control', 'public, max-age=31536000, immutable']]));
     expect(rules.get('/data/history/german-electricity/manifest.json')).toEqual(new Map([['cache-control', 'no-cache']]));
     expect(rules.get('/data/history/german-electricity/:year.:sha.json'))
       .toEqual(new Map([['cache-control', 'public, max-age=31536000, immutable']]));
@@ -262,7 +263,7 @@ describe('SEO policy and metadata', () => {
     // Production and preview *.pages.dev aliases duplicate the custom domain.
     expect(rules.get('https://:project.pages.dev/*')).toEqual(new Map([['x-robots-tag', 'noindex']]));
     expect(rules.get('https://:version.:project.pages.dev/*')).toEqual(new Map([['x-robots-tag', 'noindex']]));
-    expect(rules.size).toBe(9);
+    expect(rules.size).toBe(10);
   });
 
   test('robots meta allows large image previews on indexable pages only', () => {

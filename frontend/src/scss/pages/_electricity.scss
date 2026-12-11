@@ -30,11 +30,11 @@
 .electricity-dashboard,
 .electricity-discovery,
 .dashboard-overview {
-  --electricity-ink: #1a1a1a;
-  --electricity-muted: #595959;
-  --electricity-surface: #fafafa;
-  --electricity-line: #e0e0e0;
-  --electricity-accent: #c4ad61;
+  --electricity-ink: var(--ink-primary);
+  --electricity-muted: var(--ink-muted);
+  --electricity-surface: var(--surface-subtle);
+  --electricity-line: var(--border-subtle);
+  --electricity-accent: var(--brand-gold);
   // Darker gold for readable text on light backgrounds; brand gold for decoration.
   --electricity-accent-text: #806b2b;
   --electricity-green: #376c56;
@@ -43,12 +43,8 @@
   color: var(--electricity-ink);
 
   @media (prefers-color-scheme: dark) {
-    --electricity-ink: #e0e0e0;
-    --electricity-muted: #b0b0b0;
-    --electricity-surface: #2a2a2a;
-    --electricity-line: #404040;
-    --electricity-accent: #d9c176;
-    --electricity-accent-text: #d9c176;
+    --electricity-accent: var(--brand-gold-soft);
+    --electricity-accent-text: var(--brand-gold-soft);
     --electricity-green: #95c8ac;
     --electricity-warn: #e3a64a;
     --electricity-danger: #e0717d;
@@ -76,7 +72,7 @@
 .electricity-hero {
   border-top: 4px solid var(--electricity-accent);
   padding: 1.6rem 0 1.3rem;
-  h1 { font-size: clamp(2.2rem, 5vw, 4.1rem); line-height: 1.1; letter-spacing: -0.045em; margin: 1.3rem 0; }
+  h1 { font-family: var(--font-serif); font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.08; letter-spacing: -0.03em; margin: 1rem 0; }
   h1 span { display: block; color: var(--electricity-accent-text); }
 }
 .electricity-intro { font-size: 1.1rem; max-width: 750px; color: var(--electricity-muted); }
@@ -237,18 +233,71 @@
 .electricity-attribution details > summary { padding: 0.3rem 0; }
 .electricity-attribution details[open] > summary { margin-bottom: 0.6rem; }
 .electricity-discovery {
-  display: block; border: 1px solid var(--electricity-line); border-left: 4px solid var(--electricity-accent); background: var(--electricity-surface); padding: 1.5rem; margin: 0 0 2rem; border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border: 1px solid var(--electricity-line);
+  border-left: 4px solid var(--electricity-accent);
+  background: var(--electricity-surface);
+  padding: 1.25rem 1.5rem;
+  margin: 0 0 2rem;
+  border-radius: var(--radius-md);
   // Whole-card link: keep the card text unlinked-looking and in the ink colour.
   text-decoration: none;
-  > span { color: var(--electricity-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; }
-  h2 { margin: 0.4rem 0; font-size: 1.6rem; }
-  p { color: var(--electricity-muted); max-width: 650px; }
-  &:hover, &:focus-visible { outline: 2px solid var(--electricity-accent); outline-offset: 3px; }
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  > span:not(.electricity-discovery-cta),
+  .electricity-discovery-body > span {
+    display: inline-block;
+    color: var(--electricity-accent-text);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+  }
+  h2 {
+    font-family: var(--font-serif);
+    margin: 0.3rem 0 0.35rem;
+    font-size: 1.45rem;
+    line-height: 1.2;
+    color: var(--electricity-ink);
+  }
+  p {
+    color: var(--electricity-muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    max-width: 640px;
+    margin: 0;
+  }
+  .electricity-discovery-cta {
+    flex-shrink: 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--electricity-accent-text);
+    white-space: nowrap;
+    transition: transform 0.2s ease;
+  }
+  &:hover {
+    border-color: var(--border-strong);
+    border-left-color: var(--electricity-accent);
+    box-shadow: var(--shadow-sm);
+    .electricity-discovery-cta {
+      transform: translateX(3px);
+    }
+  }
+  &:focus-visible { outline: 2px solid var(--electricity-accent); outline-offset: 3px; }
   // Compact teaser on phones so the first story stays close to the top.
   @media (max-width: 768px) {
-    padding: 0.75rem 1rem; margin-bottom: 1.25rem;
-    > span { font-size: 0.65rem; }
-    h2 { margin: 0.2rem 0; font-size: 1.15rem; }
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.95rem 1.1rem;
+    margin-bottom: 1.5rem;
+    > span:not(.electricity-discovery-cta),
+    .electricity-discovery-body > span { font-size: 0.68rem; }
+    h2 { margin: 0.2rem 0; font-size: 1.2rem; }
     p { font-size: 0.875rem; line-height: 1.45; margin: 0; }
   }
 }
