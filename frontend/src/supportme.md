@@ -5,7 +5,7 @@ excludeFromSitemap: true
 ---
 
 <figure>
-  <img src="/images/logo_transparent.png" alt="Titelbild">
+  <img src="/images/logo_transparent.svg" alt="Databearer Logo">
 </figure>
 
 # Supporte mich
