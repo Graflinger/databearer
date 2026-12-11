@@ -253,14 +253,17 @@ if (enabled && !htmlFiles.length) {
     expect(await dimensions(localFile(brandImage, absolute('/')))).toMatchObject({ width: 1200, height: 630, format: 'jpeg' });
   });
 
-  test('canonical URLs of indexable pages and all page titles are unique, including pagination', () => {
+  test('canonical URLs, page titles and indexable meta descriptions are unique, including pagination', () => {
     const documents = [...pages.values()];
+    const indexableDocs = documents.filter((document) => !noindex(document));
     const canonicals = documents.flatMap((document) => [...document.querySelectorAll('link[rel="canonical"]')]
       .map((node) => node.getAttribute('href')));
-    expect(canonicals).toHaveLength(documents.filter((document) => !noindex(document)).length);
+    expect(canonicals).toHaveLength(indexableDocs.length);
     expect(new Set(canonicals).size).toBe(canonicals.length);
     const titles = documents.map((document) => one(document, 'title').textContent.trim());
     expect(new Set(titles).size).toBe(titles.length);
+    const descriptions = indexableDocs.map((document) => meta(document, 'description'));
+    expect(new Set(descriptions).size).toBe(descriptions.length);
   });
 
   test('homepage structured data names the WebSite and Organization with logo and profiles', () => {

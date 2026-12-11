@@ -1,5 +1,5 @@
 ---
-title: "Einblicke in die Windkraftauschreibungen 2025"
+title: "Einblicke in die Windkraftausschreibungen 2025"
 date: 2026-01-19
 excerpt: "Robuste Ergebnisse und sinkende Preise markieren ein erfolgreiches Jahr für die Ausschreibungen der Windkraft an Land."
 image: "/images/blog_card_images/2026/windenergie3.png"

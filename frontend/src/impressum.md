@@ -1,6 +1,7 @@
 ---
 layout: supporting_sites
 title: Impressum
+description: Impressum von Databearer (Stefan Graf) mit Angaben gemäß § 5 DDG, Kontaktmöglichkeiten und rechtlichen Hinweisen.
 ---
 
 # Impressum

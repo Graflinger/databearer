@@ -11,11 +11,29 @@ function electricityDataset(data) {
     name: 'Vorbereiteter 30-Tage-Datensatz (stündlich, JSON)',
     contentUrl: '/data/german-electricity.json', encodingFormat: 'application/json',
   }];
+  const variableMeasured = ['Stromerzeugung nach Energieträger', 'Erneuerbarenanteil', 'Netzlast', 'Day-Ahead-Börsenpreis'];
   if (manifest) {
     distribution.push({
       name: 'Historienmanifest der täglichen Jahresdateien (JSON, Dateiliste mit SHA-256)',
       contentUrl: '/data/history/german-electricity/manifest.json', encodingFormat: 'application/json',
     });
+  }
+  if (data.germanElectricityTrends) {
+    distribution.push({
+      name: 'Kompakte Langfristwerte zu Erzeugung und Stromhandel (JSON)',
+      contentUrl: '/data/german-electricity-trends.json', encodingFormat: 'application/json',
+    });
+    variableMeasured.push('Kommerzieller Stromhandel (Import, Export, Nettoexport)');
+  }
+  if (data.germanElectricityProgressView) {
+    distribution.push({
+      name: 'Ausbau, Speicherleistung und Netzengpassmanagement (JSON)',
+      contentUrl: '/data/german-electricity-progress.json', encodingFormat: 'application/json',
+    });
+    variableMeasured.push(
+      'Gemeldete Solar-, Wind- und Speicherleistung',
+      'Netzengpassmanagement (Maßnahmenenergie und Kosten)',
+    );
   }
   return {
     name: 'Strom in Deutschland – Strommix, Netzlast und Börsenpreise',
@@ -25,7 +43,7 @@ function electricityDataset(data) {
     isBasedOn: { name: source.name, url: source.url },
     spatialCoverage: 'Deutschland',
     temporalCoverage: manifest?.first_date && manifest?.last_date ? `${manifest.first_date}/${manifest.last_date}` : undefined,
-    variableMeasured: ['Stromerzeugung nach Energieträger', 'Erneuerbarenanteil', 'Netzlast', 'Day-Ahead-Börsenpreis'],
+    variableMeasured,
     dateModified: snapshot.snapshot_created_at,
     distribution,
   };

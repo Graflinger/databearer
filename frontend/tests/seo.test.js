@@ -188,8 +188,19 @@ describe('SEO policy and metadata', () => {
     const meta = (data) => seo.metadata({ site, page: { url: '/static/' }, title: 'Page', ...data });
     expect(meta({ date: '2026-01-01' }).structuredData[0]['@type']).toBe('WebPage');
     expect(meta({ page: { url: '/about/' } }).structuredData[0]['@type']).toBe('AboutPage');
-    expect(meta({ isTopicPage: true, pagination: { pageNumber: 1 } }).title).toBe('Page – Seite 2');
+    expect(meta({ isTopicPage: true, pagination: { pageNumber: 1 }, description: 'Desc.' }).title).toBe('Page – Seite 2');
+    expect(meta({ isTopicPage: true, pagination: { pageNumber: 1 }, description: 'Desc.' }).description).toBe('Desc. (Seite 2)');
     expect(meta({ page: { url: '/' } }).structuredData.some((entity) => entity['@type'] === 'BreadcrumbList')).toBe(false);
+    const dashboardCrumb = meta({ page: { url: '/dashboards/strom/' }, title: 'Strom' }).structuredData
+      .find((entity) => entity['@type'] === 'BreadcrumbList');
+    expect(dashboardCrumb.itemListElement.map((item) => [item.position, item.name, item.item])).toEqual([
+      [1, 'Home', `${site.url}/`],
+      [2, 'Dashboards', `${site.url}/dashboards/`],
+      [3, 'Strom', `${site.url}/dashboards/strom/`],
+    ]);
+    const overviewCrumb = meta({ page: { url: '/dashboards/' }, title: 'Dashboards' }).structuredData
+      .find((entity) => entity['@type'] === 'BreadcrumbList');
+    expect(overviewCrumb.itemListElement.map((item) => item.name)).toEqual(['Home', 'Dashboards']);
     for (const url of ['/404.html', '/suche/']) {
       expect(meta({ page: { url }, noindex: true }).noindex).toBe(true);
       expect(meta({ page: { url } }).noindex).toBe(false);
@@ -329,16 +340,38 @@ describe('SEO policy and metadata', () => {
     const manifest = JSON.parse(sourceFile('data-history/german-electricity/manifest.json'));
     const strom = matter(sourceFile('dashboards/strom.njk')).data;
     expect(Object.keys(DATASETS)).toEqual([strom.permalink]);
-    const data = { page: { url: strom.permalink }, description: strom.description, germanElectricity, germanElectricityHistory: { manifest } };
+    const data = {
+      page: { url: strom.permalink }, description: strom.description, germanElectricity,
+      germanElectricityHistory: { manifest }, germanElectricityTrends: { summary: {} },
+      germanElectricityProgressView: { snapshot: {} },
+    };
     const dataset = electricityDataset(data);
     expect(dataset).toMatchObject({
       description: strom.description, license: germanElectricity.source.license_url,
       isBasedOn: { name: germanElectricity.source.name, url: germanElectricity.source.url },
       temporalCoverage: `${manifest.first_date}/${manifest.last_date}`, dateModified: germanElectricity.snapshot_created_at,
     });
+    expect(dataset.distribution.map((item) => item.contentUrl)).toEqual([
+      '/data/german-electricity.json',
+      '/data/history/german-electricity/manifest.json',
+      '/data/german-electricity-trends.json',
+      '/data/german-electricity-progress.json',
+    ]);
+    expect(dataset.variableMeasured).toEqual([
+      'Stromerzeugung nach Energieträger', 'Erneuerbarenanteil', 'Netzlast', 'Day-Ahead-Börsenpreis',
+      'Kommerzieller Stromhandel (Import, Export, Nettoexport)',
+      'Gemeldete Solar-, Wind- und Speicherleistung',
+      'Netzengpassmanagement (Maßnahmenenergie und Kosten)',
+    ]);
     // Every download is a published route with a visible link on the dashboard.
-    const dashboard = sourceFile('dashboards/strom.njk');
+    const dashboard = [
+      sourceFile('dashboards/strom.njk'),
+      sourceFile('_includes/electricity-trends-sources.njk'),
+      sourceFile('_includes/electricity-progress.njk'),
+    ].join('\n');
     expect(matter(sourceFile('data/german-electricity.njk')).data.permalink).toBe(dataset.distribution[0].contentUrl);
+    expect(matter(sourceFile('data/german-electricity-trends.njk')).data.permalink).toBe(dataset.distribution[2].contentUrl);
+    expect(matter(sourceFile('data/german-electricity-progress.njk')).data.permalink).toBe(dataset.distribution[3].contentUrl);
     for (const { contentUrl } of dataset.distribution) expect(dashboard).toContain(`href="${contentUrl}"`);
     expect(dashboard).toContain('CC BY 4.0');
     expect(eleventyComputed.dataset(data)).toEqual(dataset);
@@ -348,9 +381,12 @@ describe('SEO policy and metadata', () => {
       expect(eleventyComputed.dataModified({ ...data, page: { url } })).toBeUndefined();
     }
     expect(electricityDataset({ ...data, germanElectricity: {} })).toBeUndefined();
-    const withoutHistory = electricityDataset({ ...data, germanElectricityHistory: undefined });
-    expect(withoutHistory.temporalCoverage).toBeUndefined();
-    expect(withoutHistory.distribution.map((item) => item.contentUrl)).toEqual(['/data/german-electricity.json']);
+    const withoutExtras = electricityDataset({
+      ...data, germanElectricityHistory: undefined, germanElectricityTrends: undefined, germanElectricityProgressView: undefined,
+    });
+    expect(withoutExtras.temporalCoverage).toBeUndefined();
+    expect(withoutExtras.distribution.map((item) => item.contentUrl)).toEqual(['/data/german-electricity.json']);
+    expect(withoutExtras.variableMeasured).toEqual(['Stromerzeugung nach Energieträger', 'Erneuerbarenanteil', 'Netzlast', 'Day-Ahead-Börsenpreis']);
   });
 
   test('robots.txt allows every crawler and names AI search, user-fetch and training agents explicitly', () => {

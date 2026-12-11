@@ -1,6 +1,7 @@
 ---
 layout: supporting_sites
 title: Quellen
+description: Häufig genutzte Datenquellen von Databearer (Destatis, SMARD, AMECO, Our World in Data) sowie Hinweise zur Vergleichbarkeit von Statistiken.
 excludeFromSitemap: true
 ---
 

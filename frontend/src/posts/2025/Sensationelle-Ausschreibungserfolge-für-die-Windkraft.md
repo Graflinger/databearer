@@ -3,6 +3,7 @@ title: 'Sensationelle Ausschreibungserfolge für die Windkraft'
 date: 2025-06-10
 lastUpdated: 2025-06-11
 excerpt: 'Der neuen Regierung wurde ein Geschenk, in Form von herausragenden Ausschreibungsergebnissen für neue Windkraftanlagen, hinterlassen. Wird das weitergeführt oder abgewürgt?'
+metaDescription: 'Die Windkraftausschreibungen 2025 liefern historische Zuschlagsrekorde als Frühindikator für den künftigen Ausbau der Windenergie an Land.'
 image: '/images/blog_card_images/2025/windenergie2.png'
 imageText: 'Die Windenergie nimmt noch mehr Fahrt auf'
 fullWidthCard: false

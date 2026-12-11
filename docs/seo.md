@@ -150,10 +150,11 @@ These were reviewed during the October 2026 audit and deliberately left out:
 - **Title:** `metaTitle || title` (fallback `site.title`), plus ` – Seite N` on later
   archive pages. Posts get **no** brand suffix. Topic pages include
   "– Databearer" in their own `title`. Every page title must be unique.
-- **Description:** `metaDescription || excerpt || description || site.description`.
-  The same values feed Open Graph and Twitter tags. `og:type` is `article` for posts
-  and `website` otherwise. Posts also get `article:published_time`, plus
-  `article:modified_time` when `lastUpdated` is set.
+- **Description:** `metaDescription || excerpt || description || site.description`,
+  plus ` (Seite N)` on later archive pages. Every indexable page should have a unique
+  meta description. The same values feed Open Graph and Twitter tags. `og:type` is
+  `article` for posts and `website` otherwise. Posts also get
+  `article:published_time`, plus `article:modified_time` when `lastUpdated` is set.
 - **JSON-LD** (from `seoMetadata`, one entity per `<script>`):
   - Posts: `BlogPosting` with headline, image, `author`, publisher Organization,
     `datePublished`/`dateModified` (`lastUpdated || date`) and `articleSection` (the
@@ -172,14 +173,17 @@ These were reviewed during the October 2026 audit and deliberately left out:
     `seo.js` requires `name` and `description` and omits every optional field that
     is missing. Descriptors are code, not frontmatter: `dashboards.11tydata.js` maps
     a permalink to a builder (currently only `/dashboards/strom/`). The electricity
-    dataset is built from the validated snapshot and history manifest: the page
-    description, SMARD as `isBasedOn`, the CC BY 4.0 licence and `creditText`,
-    Germany as coverage, `temporalCoverage` from the history manifest, the measured
-    series, the snapshot creation time as `dateModified`, and the two JSON downloads
+    dataset is built from the validated snapshot, history manifest, trends and
+    progress data: the page description, SMARD as `isBasedOn`, the CC BY 4.0 licence
+    and `creditText`, Germany as coverage, `temporalCoverage` from the history
+    manifest, the measured series (generation, renewable share, load, day-ahead
+    price, commercial trade, capacity and congestion management when present), the
+    snapshot creation time as `dateModified`, and every published JSON download
     linked on the page as `DataDownload`s. A new dashboard with downloadable data
     needs its own builder with only facts the page visibly states, plus tests.
-  - Every indexable page except `/`: `BreadcrumbList` Home → first topic (posts) →
-    page. Topic labels come from `topicNames` in `seo.js`.
+  - Every indexable page except `/`: `BreadcrumbList` Home → first topic (posts) or
+    Dashboards (dashboard detail pages under `/dashboards/`) → page. Topic labels
+    come from `topicNames` in `seo.js`.
 - **Ads:** AdSense is disabled for the whole site by `adsense.enabled: false` in
   `src/_data/site.js`. There is no per-page switch. When disabled, no AdSense script
   or `adsbygoogle` reference appears in any page. Turning ads back on needs an owner
@@ -505,21 +509,15 @@ The [Content guidance](#content-guidance) rules apply. In addition:
 
 ### Titles and descriptions
 
-- **Long excerpts:** these excerpts are longer than roughly 160 characters, so search
-  results will truncate them. Put the finding in the first sentence, or add a
-  shorter accurate `metaDescription` without changing the excerpt:
-  `strompreis-gaspreis-erneuerbare` (267), `Staatsverschuldung-besser-als-gedacht`
-  (246), `Das-fadenscheinige-Argument-der-Rekordsteuereinnahmen` (229),
-  `batteriespeicher-wandel` (217), `Industriepolitik` (190),
-  `Sensationelle-Ausschreibungserfolge-für-die-Windkraft` (172),
-  `Erfreuliche-Entwicklung-für-die-Windkraft` (171) and
-  `Die-Dunkelflaute-der-Kernkraft:-Hitzewellen` (165).
-- **Long titles:** the strompreis article title (80 characters) and the homepage
-  title (65) may be shortened in results. Keep the most important words first.
-- **Missing own descriptions:** the homepage, `/about/` and `/impressum/` fall back
-  to the site description, so three pages share one meta description. Add a
-  specific `description` to each, especially `/about/`, which is the author page of
-  every article.
+- **Long excerpts:** when an article's `excerpt` is longer than roughly 160
+  characters, put the finding in the first sentence or add a concise, accurate
+  `metaDescription` without changing the visible excerpt (existing long-excerpt posts
+  carry explicit `metaDescription` overrides).
+- **Long titles:** keep titles concise with the key claim and numbers up front, or
+  add a concise `metaTitle` (≤ ~60 characters) when the visible H1 is longer.
+- **Unique page descriptions:** every static and archive page should carry its own
+  `description` (paginated pages get ` (Seite N)` automatically), enforced by
+  `tests/seo-output.test.js`.
 - **Question-style titles** ("Deutschland der kranke Mann Europas?") are fine for
   readers, but answer the question in the excerpt.
 

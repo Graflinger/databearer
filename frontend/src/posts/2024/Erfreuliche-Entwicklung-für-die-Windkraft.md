@@ -3,6 +3,7 @@ title: 'Erfreuliche Entwicklung für die Windkraft'
 date: 2024-10-27
 lastUpdated: 2024-10-27
 excerpt: 'Nach Jahren der ernüchternden Ausschreibungen und Ausbauzahlen, kommt Schwung in die Entwicklung von Windenergie an Land. Kann diese Entwicklung aufrecht erhalten bleiben?'
+metaDescription: 'Nach Jahren der Stagnation steigen die Zuschlagsmengen bei Windkraftausschreibungen an Land deutlich – ein Datenblick auf den Aufschwung 2024.'
 image: '/images/blog_card_images/2024/windenergie1.png'
 imageText: 'Die Windkraft kommt wieder voran'
 fullWidthCard: false
