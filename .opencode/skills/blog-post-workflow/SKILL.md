@@ -30,7 +30,7 @@ Combine this skill with:
 - `frontend-page` for Eleventy posts and frontmatter
 - `image-generation` if a blog card image is needed
 - `work-tracking` when creating the post's branch or PR, so that the topic appears
-  in `docs/open_work.md`
+  in the private GitHub Project
 
 ## Editorial style
 
