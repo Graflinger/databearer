@@ -159,6 +159,7 @@ function metadata(data) {
   if (page.url === '/') {
     structuredData.push({ '@context': 'https://schema.org', ...website }, {
       '@context': 'https://schema.org', ...organization, description: site.description, sameAs: site.social, founder: author,
+      ...(site.publishingPrinciples ? { publishingPrinciples: absoluteUrl(site.publishingPrinciples, site.url) } : {}),
     });
   }
   if (page.url && page.url !== '/' && !noindex) {

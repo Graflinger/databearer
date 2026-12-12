@@ -35,3 +35,5 @@ Quelle der beiden Diagramme laut eingebetteten Grafiken: [Statistisches Bundesam
 Durch einen kritischen Blick auf die Zahlen und durch die Einführung der relevanten Kenngröße -die Steuerquote-, wird einem schnell klar, dass Politiker oder andere öffentliche Personen, die das Argument der Rekordeinnahmen nutzen, sich dabei jedoch nur auf nominale (nicht inflationsbereinigte) Zahlen beziehen, bestenfalls keine Experten in Wirtschafts- und Finanzfragen sind. Schlimmstenfalls einfach plumbe Populistenstrategien benutzen.
 
 Viel wichtiger ist jedoch zu erkennen, dass auch hier in dieser Frage einfache Erklärungen uns nicht weiterhelfen. Diskussionen, die sich um die falsche Grundlage drehen sind am Ende fast wertlos.
+
+Ein ähnliches Muster zeigt sich bei der Debatte um die [deutsche Staatsverschuldung im Verhältnis zum BIP](/posts/2024/Staatsverschuldung-besser-als-gedacht/) sowie im europäischen Vergleich zur Frage, ob [Deutschland der kranke Mann Europas](/posts/2024/Deutschland-der-kranke-Mann-Europas/) ist – auch dort ergibt sich erst durch den Bezug zur Wirtschaftsleistung ein belastbares Bild.

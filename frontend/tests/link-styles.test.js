@@ -79,12 +79,18 @@ describe('prose links', () => {
     expect(underlined(document.getElementById('cell'))).toBe(true);
   });
 
-  test('the search page fallback links are underlined inside their sentence', () => {
+  test('the search page fallback links and topic hub links are underlined inside their sentence', () => {
     const source = fs.readFileSync(path.join(__dirname, '../src/suche.njk'), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
-    render(`<main class="site-main"><div class="container">${source}</div></main>`);
+    render(`<main class="site-main"><div class="container">${source}`
+      + '<header class="listing-header"><p class="topic-hub-links"><span class="topic-hub-label">Schwerpunkte:</span> '
+      + '<a href="/dashboards/strom/">Strom-Dashboard</a> · <a href="/posts/2026/batteriespeicher-wandel/">Batteriespeicher</a></p></header>'
+      + '</div></main>');
     const links = all('.search-fallback a');
     expect(links).toHaveLength(4);
     for (const link of links) expect(underlined(link)).toBe(true);
+    for (const theme of themes) {
+      for (const link of all('.topic-hub-links a')) expect(underlined(link, theme)).toBe(true);
+    }
   });
 });
 

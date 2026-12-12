@@ -22,6 +22,14 @@ pagination:
       {%- if intro %}
         <p class="topic-intro">{{ intro }}</p>
       {%- endif %}
+      {%- if hubLinks and hubLinks.length > 0 and pagination.pageNumber == 0 %}
+        <p class="topic-hub-links">
+          <span class="topic-hub-label">Schwerpunkte:</span>
+          {%- for link in hubLinks %}
+            <a href="{{ link.url }}">{{ link.label }}</a>{%- if not loop.last %} · {% endif -%}
+          {%- endfor %}
+        </p>
+      {%- endif %}
     </header>
   {%- endif %}
 

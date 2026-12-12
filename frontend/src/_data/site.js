@@ -3,6 +3,7 @@ module.exports = {
   name: 'Databearer',
   author: 'Stefan Graf',
   authorUrl: '/about/',
+  publishingPrinciples: '/quellen/',
   // Feed/site title; structured data uses `name` with this as an alternate name.
   title: 'Databearer – Datenjournalismus',
   description: 'Datenjournalismus mit Fokus auf Energie, Politik und Wirtschaft',

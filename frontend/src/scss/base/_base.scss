@@ -24,7 +24,8 @@ a {
 .post-content :where(p, li, td, th, dd, dt, blockquote, figcaption, caption) a,
 .post-meta a,
 .chart-sources a,
-.search-fallback a {
+.search-fallback a,
+.topic-hub-links a {
   color: var(--prose-link);
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -34,7 +35,8 @@ a {
 .post-content :where(p, li, td, th, dd, dt, blockquote, figcaption, caption) a:hover,
 .post-meta a:hover,
 .chart-sources a:hover,
-.search-fallback a:hover {
+.search-fallback a:hover,
+.topic-hub-links a:hover {
   text-decoration-thickness: 2px;
 }
 

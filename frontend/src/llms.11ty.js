@@ -30,6 +30,7 @@ function llmsText({ site, collections = {} }) {
   const page = (url) => all.find((item) => item.url === url);
   const topics = Object.entries(topicNames).map(([slug, label]) => [label, page(`/themen/${slug}/`)]).filter(([, item]) => item);
   const about = page(site.authorUrl || '/about/');
+  const sources = page(site.publishingPrinciples || '/quellen/');
   const overview = page('/dashboards/');
 
   const lines = [
@@ -58,6 +59,7 @@ function llmsText({ site, collections = {} }) {
   }
   const optional = [
     about && entry(about.data.title || 'Über mich', about.url, site, `Autor und Hintergrund von ${text(site.name)}`),
+    sources && entry(sources.data.title || 'Quellen, Methodik & Korrekturen', sources.url, site, text(sources.data.description || 'Datenquellen, Methodik und Korrekturrichtlinie')),
     overview && entry(overview.data.title || 'Dashboards', overview.url, site, text(overview.data.description || '')),
     entry('JSON Feed', '/feed.json', site, 'alle Artikel mit Volltext (JSON Feed 1.1)'),
     entry('Atom-Feed', '/feed.xml', site, 'die 20 neuesten Artikel'),

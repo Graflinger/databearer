@@ -27,3 +27,5 @@ Am Beispiel der französischen AKWs ist gut zu erkennen, dass dieses hitzebeding
 - **2025**: Golfech AKW wurde ganz heruntergefahren. Blayais, Bugey und andere haben die Stromproduktion reduziert
 
 Diese Aufzählung hat keinen Anspruch auf Vollständigkeit, doch macht sie die Anfälligkeit der atomaren Stromerzeugung gegenüber Hitze deutlich. Mit dem Wissen, dass diese Hitzeereignisse häufiger werden, muss man Atomstrom kritischer im Blick auf Versorgungssicherheit betrachten. Das alles schließt Atomkraft im Strommix nicht aus, ein Heilsbringer ist sie aber auch nicht.
+
+Wie sich die Stromerzeugung in Deutschland insgesamt entwickelt, zeigen die Einordnung zur [erneuerbaren Stromerzeugung auf dem Vormarsch](/posts/2025/Erneuerbare-Stromerzeugung-auf-dem-Vormarsch/) sowie die laufenden Daten im [Strom-Dashboard für Deutschland](/dashboards/strom/).

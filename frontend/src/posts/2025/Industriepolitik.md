@@ -87,7 +87,7 @@ Vor wenigen Jahren waren E-Autos noch eine Randerscheinung und kaum massentaugli
 
 Akkus ermöglichen nicht nur eine Automobilindustrie ohne Verbrennermotor, sie können auch ein entscheidender Faktor sein das Potential von erneuerbaren Energien im noch größeren Maß zu entfesseln. Die unplanbare Energieerzeugung, die große Schwäche der erneuerbaren Energien bisher, kann durch klugen Einsatz von Stromspeichern gelöst werden. Wirtschaftlich konkurrenzfähig ist das auch erst seit kurzem möglich und diese Option wird mit jeder Reduzierung der Akkukosten noch attraktiver.
 
-Gepaart mit dem Fakt, dass erneuerbare Energien und insbesondere PV jetzt schon die günstigste Stromerzeugung liefern, bietet das eine ganz neue Perspektive, wie man energiebasierte Prozesse denken sollte. Schließlich folgt aus dieser Gemengenlage, dass Strom immer billiger werden sollte.
+Gepaart mit dem Fakt, dass erneuerbare Energien und insbesondere PV jetzt schon die günstigste Stromerzeugung liefern, bietet das eine ganz neue Perspektive, wie man energiebasierte Prozesse denken sollte. Schließlich folgt aus dieser Gemengenlage, dass Strom immer billiger werden sollte. Wie stark der Speicherausbau in Deutschland bereits anzieht, zeigt die Auswertung zum [Wandel bei Batteriespeichern in Deutschland](/posts/2026/batteriespeicher-wandel/); welchen Einfluss Gaspreis und Erneuerbare auf die Großhandelspreise haben, untersucht die Analyse zum [Börsenstrompreis seit 2019](/posts/2026/strompreis-gaspreis-erneuerbare/).
 
 <div class="chart-section">
   <h3 id="industriepolitik_electrification_rate-heading">Elektrifizierungsquote</h3>

@@ -143,7 +143,7 @@ These were reviewed during the October 2026 audit and deliberately left out:
 | IndexNow pings in the build | Would need a key file and a network call after each release. Cloudflare Crawler Hints would need DNS on Cloudflare; Bing Webmaster Tools URL submission covers it for now (see Recommendations). |
 | Image, news or video sitemaps; `hreflang`; `rel="prev/next"` | Images are discoverable from pages, the site is not a news publisher, it has one language, and Google no longer uses `prev/next`. |
 | `keywords` meta tag | Ignored by major search engines. |
-| Organization `publishingPrinciples` and Person `sameAs` | Need a corrections/methodology page and personal profile URLs that do not exist yet (owner input; see Recommendations). |
+| Person `sameAs` | Personal profile URLs are not published yet (owner decision; see Recommendations). |
 
 ## Metadata and structured data
 
@@ -167,7 +167,8 @@ These were reviewed during the October 2026 audit and deliberately left out:
     `WebPage` for everything else.
   - Homepage only: a `WebSite` entity (`name: 'Databearer'` from `site.name`,
     `alternateName: [site.title]`) and an `Organization` entity (measured logo
-    `logo_transparent.png` 1070×388, `sameAs: site.social`, founder, description).
+    `logo_transparent.png` 1070×388, `sameAs: site.social`, founder, description,
+    `publishingPrinciples` pointing to `/quellen/`).
   - **Datasets:** a page whose data includes a `dataset` descriptor gets a `Dataset`
     entity (`@id` `<url>#dataset`), and its page entity names it as `mainEntity`.
     `seo.js` requires `name` and `description` and omits every optional field that
@@ -280,9 +281,9 @@ format, with `—` for gaps. Use the same convention for new tables.
 ## Styling and navigation
 
 - Links are underlined only in running article text (`p`, `li`, table cells,
-  captions and similar inside `.post-content`), in the byline, in `.chart-sources`
-  and in the search fallback. Cards, topic pills, navigation and dashboard cards are
-  not underlined. Do not add inline link styling.
+  captions and similar inside `.post-content`), in the byline, in `.chart-sources`,
+  in `.topic-hub-links` and in the search fallback. Cards, topic pills, navigation
+  and dashboard cards are not underlined. Do not add inline link styling.
 - Tables inside `.post-content` are styled automatically: numeric cells align right,
   and row headers and captions align left. Wrap a table that may be wider than the
   column in
@@ -482,11 +483,9 @@ verify commands and the Rich Results Test.
 
 - **AI visibility:** every few months, ask ChatGPT, Perplexity, Claude, Copilot and
   Google AI Mode about topics the blog covers (for example wind auction results or
-  battery storage expansion) and record whether and how Databearer is cited. The
-  site has no analytics, so referrers such as `chatgpt.com`, `perplexity.ai` or
-  `claude.ai` are not measured. Measuring them would need an analytics tool (for
-  example Cloudflare Web Analytics, which Pages injects as a script), a
-  privacy-policy update and an owner decision.
+  battery storage expansion) and record whether and how Databearer is cited.
+  Cloudflare Web Analytics is active on Cloudflare Pages and can be checked for
+  referrers such as `chatgpt.com`, `perplexity.ai` or `claude.ai`.
 
 ### Writing for search and AI citation
 
@@ -523,32 +522,20 @@ The [Content guidance](#content-guidance) rules apply. In addition:
 
 ### Internal linking
 
-- Posts without a contextual link to another article:
-  `Das-fadenscheinige-Argument-der-Rekordsteuereinnahmen`,
-  `Die-Dunkelflaute-der-Kernkraft:-Hitzewellen`,
-  `Erneuerbare-Stromerzeugung-auf-dem-Vormarsch`, `Industriepolitik` and
-  `strom-dashboard-einfuehrung`. The automatic "Verwandte Beiträge" cards help, but
-  contextual links in the text carry more meaning.
-- Link the wind-auction articles (2024, 2025, 2026) to each other as a series, and
-  link electricity articles to the matching dashboard view and back.
-- Use topic pages as hubs: a short intro paragraph that links to the most important
-  articles and the dashboard.
+- Every published post now links contextually to at least one related post or the
+  electricity dashboard, and each topic landing page includes curated hub links
+  (`hubLinks` on page 1) to flagship series and analyses. Keep new articles linked
+  into existing series and back to matching topic hubs and dashboards.
 
 ### Entity and trust signals
 
-- **Author page:** expand `/about/` with expertise, the approach to data and
-  sources, a contact route and a corrections policy. Answer engines use such pages to
-  judge who is behind a claim.
-- **Methodology and corrections page:** a short public page on how data is selected,
-  processed, frozen and corrected. Once it exists, the Organization can reference it
-  as `publishingPrinciples` (small code change).
+- **`/about/`** and **`/quellen/`** carry author expertise, methodology, source
+  overview and the corrections policy; `/quellen/` is included in the sitemap and
+  `/llms.txt` and linked as `Organization.publishingPrinciples`.
 - **Personal profiles:** if the author wants to be linked as a person (for example
   LinkedIn or a personal GitHub profile), list them on `/about/`. They can then be
   added as Person `sameAs`. The Bluesky and X accounts are the brand's profiles and
   stay on the Organization.
-- **`/quellen/`** is indexable but excluded from the sitemap, and it is thin (one
-  general paragraph). Either turn it into a real source and methodology page and
-  include it, or mark it `noindex`.
 - Use the name "Databearer" consistently in bios, social profiles and the GitHub
   repository description, and link back to `https://blog.databearer.de/`.
 

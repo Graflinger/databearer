@@ -208,13 +208,16 @@ describe('SEO policy and metadata', () => {
     expect(meta({ draft: true }).noindex).toBe(true); // Defensive; drafts are never rendered.
   });
 
-  test('real utility pages opt out of indexing in frontmatter; the author page is in the sitemap', () => {
+  test('real utility pages opt out of indexing in frontmatter; the author and methodology pages are in the sitemap', () => {
     for (const name of ['404.md', 'suche.njk']) expect(matter(sourceFile(name)).data.noindex).toBe(true);
-    const about = matter(sourceFile('about.md')).data;
-    expect(about.excludeFromSitemap).toBeUndefined();
-    expect(about.noindex).toBeUndefined();
-    expect(seo.indexable({ url: '/about/', data: about })).toBe(true);
+    for (const [name, url] of [['about.md', '/about/'], ['quellen.md', '/quellen/']]) {
+      const data = matter(sourceFile(name)).data;
+      expect(data.excludeFromSitemap).toBeUndefined();
+      expect(data.noindex).toBeUndefined();
+      expect(seo.indexable({ url, data })).toBe(true);
+    }
     expect(`${site.url}${site.authorUrl}`).toBe(`${site.url}/about/`);
+    expect(`${site.url}${site.publishingPrinciples}`).toBe(`${site.url}/quellen/`);
   });
 
   test('sitemap admits only intended public HTML', () => {
@@ -251,7 +254,8 @@ describe('SEO policy and metadata', () => {
       publisher: { '@id': `${site.url}/#organization` } });
     expect(organization).toEqual({ '@context': 'https://schema.org', '@type': 'Organization', '@id': `${site.url}/#organization`,
       name: 'Databearer', url: `${site.url}/`, logo, description: site.description, sameAs: site.social,
-      founder: { '@type': 'Person', '@id': `${site.url}/about/#person`, name: site.author, url: `${site.url}/about/` } });
+      founder: { '@type': 'Person', '@id': `${site.url}/about/#person`, name: site.author, url: `${site.url}/about/` },
+      publishingPrinciples: `${site.url}/quellen/` });
     // Articles reference the same publisher identity and logo, without homepage-only profiles.
     const [post] = seo.metadata({ site, page: { url: '/posts/p/' }, isPost: true, title: 'P', date: '2026-01-01' }).structuredData;
     expect(post.publisher).toEqual({ '@type': 'Organization', '@id': `${site.url}/#organization`, name: 'Databearer', url: `${site.url}/`, logo });
@@ -442,7 +446,8 @@ describe('llms.txt', () => {
     ],
     dashboard: [item('/dashboards/strom/', { title: 'Strom', dashboardSummary: 'Täglich.', dashboardCadence: 'Automatisch' })],
     all: [item('/themen/energie/', { description: 'Energie-Themen.' }), item('/themen/wirtschaft/', { description: 'W.', noindex: true }),
-      item('/about/', { title: 'Über mich' }), item('/dashboards/', { title: 'Dashboards', description: 'Übersicht.' }),
+      item('/about/', { title: 'Über mich' }), item('/quellen/', { title: 'Quellen, Methodik & Korrekturen', description: 'Quellen und Methodik.' }),
+      item('/dashboards/', { title: 'Dashboards', description: 'Übersicht.' }),
       item('/suche/', { title: 'Suche', noindex: true })],
   };
   const text = llmsText({ site, collections });
@@ -459,6 +464,7 @@ describe('llms.txt', () => {
     expect(links).toContain(`${site.url}/dashboards/strom/`);
     expect(links).toContain(`${site.url}/themen/energie/`);
     expect(links).toContain(`${site.url}/about/`);
+    expect(links).toContain(`${site.url}/quellen/`);
     for (const link of links) expect(new URL(link).origin).toBe(site.url);
   });
 

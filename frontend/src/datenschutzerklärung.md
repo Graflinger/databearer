@@ -12,6 +12,7 @@ excludeFromSitemap: true
 Fragen können gestellt werden an:
 
 **Databearer - Stefan Graf**
+c/o Online-Impressum.de #20871
 Europaring 90
 53757 Sankt Augustin
 
@@ -21,13 +22,13 @@ E-Mail: [info@databearer.de](mailto:info@databearer.de)
 
 ## Einleitung
 
-Der Schutz Ihrer Daten ist uns wichtig, deshalb werden in Deutschland geltende Datenschutzbestimmungen umgesetzt.
+Der Schutz Ihrer Daten ist uns wichtig, deshalb werden die in Deutschland geltenden Datenschutzbestimmungen umgesetzt.
 
-Auf databearer speichern wir Daten verschiedener Art. Zum anderen erheben wir über auf unseren Internetseiten eingesetzte Cookies und allgemeine Daten über die Nutzung unserer Internetseite, die automatisch bei der Nutzung unserer Internetseite an uns, bzw. an Dritte übermittelt werden.
+Beim Besuch dieser Website werden technisch notwendige Zugriffsdaten verarbeitet und – wie unten beschrieben – datenschutzfreundliche, cookiefreie Nutzungskennzahlen über Cloudflare Web Analytics erhoben. Werbe-Cookies werden derzeit nicht eingesetzt, da Google AdSense deaktiviert ist.
 
 ## Hosting der Website
 
-Die Website wird durch Cloudflare gehosted. Anfragen aus Europa sollten im Normalfall auch in Europa verarbeitet werden, falls der Internetprovider kein Routing außerhalb Europas vornimmt.
+Die Website wird durch Cloudflare Pages gehostet. Anfragen aus Europa sollten im Normalfall auch in Europa verarbeitet werden, falls der Internetprovider kein Routing außerhalb Europas vornimmt.
 
 **Links:**
 
@@ -50,7 +51,7 @@ Weitere Informationen zur Einhaltung der DSGVO-Vorschriften (GDPR Compliance), d
 Diese Website nutzt Cloudflare Web Analytics zur Erhebung von Nutzungskennzahlen. Im Gegensatz zu vielen anderen Analytics-Anbietern verfolgt Cloudflare ein datenschutzfreundliches Modell:
 
 - Es werden **keine clientseitigen Informationen** verwendet, die etwa mithilfe von Cookies oder localStorage erfasst werden
-- Es werden **keine "Fingerabdrücke"** von Einzelpersonen in Form ihrer IP-Adresse, User Agent Strings oder anderer Daten für Analysezwecke erstellt
+- Es werden **keine „Fingerabdrücke“** von Einzelpersonen in Form ihrer IP-Adresse, User Agent Strings oder anderer Daten für Analysezwecke erstellt
 - Es werden **keine Besucherprofile** erstellt und Besucher werden nicht mit Werbung erneut angesprochen
 
 Die Analytics sind nicht invasiv und respektieren die Privatsphäre der Besucher.
@@ -59,7 +60,7 @@ Weitere Informationen: [Cloudflare Web Analytics](https://www.cloudflare.com/de-
 
 ## Technische oder notwendige Daten
 
-Durch das Nutzen der Website werden folgende notwendige Daten erfasst:
+Durch das Nutzen der Website werden folgende technisch notwendige Daten erfasst:
 
 - Verwendete IP-Adresse
 - Besuchte Webseite
@@ -71,24 +72,24 @@ Durch das Nutzen der Website werden folgende notwendige Daten erfasst:
 
 ## Cookies
 
-Derzeit ist keine Werbung aktiv. Die Website lädt aktuell keine AdSense-Skripte, und es wird kein AdSense-Cookieformular angezeigt. Die folgenden Angaben gelten nur, wenn Werbung wieder aktiviert wird.
+Derzeit ist keine Werbung aktiv. Die Website lädt aktuell keine AdSense-Skripte, setzt keine Werbe-Cookies und zeigt kein AdSense-Cookieformular an. Die folgenden Angaben gelten nur, wenn Werbung wieder aktiviert wird.
 
-Folgende Cookies werden benutzt, falls Werbungen aktiv sind:
+Folgende Cookies werden benutzt, falls Werbung aktiv ist:
 
 Für die Services von Google AdSense werden Cookies erhoben. Dies wird durch ein Cookieformular abgefragt. Cookies können jederzeit widerrufen werden. Am Ende jeder Seite taucht links unten ein Kontrollfeld auf, um die Cookieeinstellungen ändern zu können.
 
-## Visualisierungen mit Datawrapper
+## Visualisierungen (Apache ECharts und Datawrapper)
 
-Datawrapper wird genutzt, um Visualisierungen einbetten zu können. Dieser Service trackt keinerlei Daten und ist GDPR-kompatibel.
+Neuere Artikel sowie das Strom-Dashboard nutzen lokal auf dieser Website eingebundene Visualisierungen mit Apache ECharts. Dabei werden keine Daten an externe Visualisierungsdienste übertragen.
 
-Weitere Informationen: [Datawrapper FAQ - GDPR Compliance](https://www.datawrapper.de/faq#are-embedded-datawrapper-visualizations-gdpr-compliant)
+In älteren Beiträgen wird zusätzlich Datawrapper genutzt, um Visualisierungen einzubetten. Laut Anbieter trackt dieser Service keine personenbezogenen Daten und ist DSGVO-konform.
 
-## Bilder von Unsplash
+Weitere Informationen: [Datawrapper FAQ – GDPR Compliance](https://www.datawrapper.de/faq#are-embedded-datawrapper-visualizations-gdpr-compliant)
 
-Für die Titelbilder der Artikel wird teilweise auf den Service von Unsplash zurückgegriffen.
+## Bilder
 
-Der externe Dienstleister garantiert eine DSGVO-Unterstützung: [Unsplash Privacy Policy](https://help.unsplash.com/en/articles/2534398-privacy)
+Alle Titel- und Vorschaubilder dieser Website werden lokal über Cloudflare Pages ausgeliefert. Es werden keine Bilder von externen Bilddiensten nachgeladen.
 
 ## Externe Links
 
-Diese Website verweist auf externe Seiten per Links und übernimmt keine Haftung für den Inhalt/Datenschutz dieser.
+Diese Website verweist auf externe Seiten per Links und übernimmt keine Haftung für den Inhalt oder den Datenschutz dieser verlinkten Angebote.
