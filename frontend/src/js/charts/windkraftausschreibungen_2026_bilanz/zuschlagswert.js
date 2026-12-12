@@ -36,7 +36,7 @@
 
     const colors = getThemeColors();
     const xData = ["2017-05-01","2017-08-01","2017-11-01","2018-02-01","2018-05-01","2018-08-01","2018-10-01","2019-02-01","2019-05-01","2019-08-01","2019-09-01","2019-10-01","2019-12-01","2020-02-01","2020-03-01","2020-06-01","2020-07-01","2020-09-01","2020-10-01","2020-12-01","2021-02-01","2021-05-01","2021-09-01","2022-02-01","2022-05-01","2022-09-01","2022-12-01","2023-02-01","2023-05-01","2023-08-01","2023-11-01","2024-02-01","2024-05-01","2024-08-01","2024-11-01","2025-02-01","2025-05-01","2025-08-01","2025-11-01","2026-02-01","2026-05-01","2026-08-01","2026-11-01"];
-    const seriesData = [{"key":"Zuschlagswert_ct_kWh","name":"Ø Zuschlagswert (ct/kWh)","data":[5.71,4.28,3.82,4.73,5.73,6.16,6.26,6.11,6.13,6.2,6.19,6.2,6.11,6.18,6.07,6.14,6.14,6.2,6.11,5.91,6,5.91,5.79,5.76,5.85,5.84,5.87,7.34,7.34,7.32,7.31,7.34,7.33,7.33,7.15,7,6.83,6.57,6.06,5.54,5.06,4.79,4.48],"color":"#1f4e5f"},{"key":"Hoechstwert_ct_kWh","name":"Zulässiger Höchstwert (ct/kWh)","data":[7,7,7,6.3,6.3,6.3,6.3,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6,6,6,5.88,5.88,5.88,5.88,7.35,7.35,7.35,7.35,7.35,7.35,7.35,7.35,7.35,7.35,7.35,7.35,7.25,7.25,7.25,7.25],"color":"#bc6c4a"}];
+    const seriesData = [{"key":"Zuschlagswert_ct_kWh","name":"Ø Zuschlagswert (ct/kWh)","data":[5.71,4.28,3.82,4.73,5.73,6.16,6.26,6.11,6.13,6.2,6.19,6.2,6.11,6.18,6.07,6.14,6.14,6.2,6.11,5.91,6,5.91,5.79,5.76,5.85,5.84,5.87,7.34,7.34,7.32,7.31,7.34,7.33,7.33,7.15,7,6.83,6.57,6.06,5.54,5.06,4.79,4.48],"color":"#1f4e5f","lineType":"solid","lineWidth":3,"showSymbol":true,"step":false,"z":2},{"key":"Hoechstwert_ct_kWh","name":"Zulässiger Höchstwert (ct/kWh)","data":[7,7,7,6.3,6.3,6.3,6.3,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6,6,6,5.88,5.88,5.88,5.88,7.35,7.35,7.35,7.35,7.35,7.35,7.35,7.35,7.35,7.35,7.35,7.35,7.25,7.25,7.25,7.25],"color":"#bc6c4a","lineType":[6,5],"lineWidth":2,"showSymbol":false,"step":"end","z":3}];
 
     const option = {
       aria: {
@@ -119,12 +119,23 @@
         data: series.data,
         type: 'line',
         smooth: false,
+        step: series.step,
+        showSymbol: series.showSymbol,
+        z: series.z,
         lineStyle: {
-          width: 2.5,
+          width: series.lineWidth,
+          type: series.lineType,
           color: series.color || colors.defaultColors[index % colors.defaultColors.length]
         },
         itemStyle: {
           color: series.color || colors.defaultColors[index % colors.defaultColors.length]
+        },
+        emphasis: {
+          focus: 'series'
+        },
+        blur: {
+          lineStyle: { opacity: 0.2 },
+          itemStyle: { opacity: 0.2 }
         },
         symbolSize: 6
       })),

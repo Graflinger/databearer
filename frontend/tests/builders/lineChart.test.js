@@ -61,4 +61,57 @@ describe('buildLineChart', () => {
     expect(narrow).toContain('chartDom.clientWidth < 600 ? "30%"');
     expect(narrow).toContain('interval: 0');
   });
+
+  it('supports optional per-series overlap styling (Option A and Option B) without changing defaults', () => {
+    const data = [
+      { x: '2024', award: 7.34, cap: 7.35 },
+      { x: '2026', award: 4.48, cap: 7.25 },
+    ];
+    const base = { containerId: 'overlap', xKey: 'x', seriesKeys: ['award', 'cap'], yAxisLabel: 'ct/kWh' };
+    const defaultOutput = buildLineChart(data, base);
+    expect(defaultOutput).not.toContain('lineType');
+    expect(defaultOutput).not.toContain('showSymbol');
+    expect(defaultOutput).not.toContain('step:');
+    expect(defaultOutput).not.toContain('z: series.z');
+    expect(defaultOutput).not.toContain("focus: 'series'");
+
+    // Option A: dashed reference line on top of solid primary line
+    const optionA = buildLineChart(data, {
+      ...base,
+      seriesLineTypes: ['solid', [6, 5]],
+      seriesLineWidths: [3, 2],
+      seriesShowSymbols: [true, false],
+      seriesZ: [2, 3],
+      focusSeries: true,
+    });
+    expect(optionA).toContain('"lineType":[6,5]');
+    expect(optionA).toContain('type: series.lineType');
+    expect(optionA).toContain('width: series.lineWidth');
+    expect(optionA).toContain('showSymbol: series.showSymbol');
+    expect(optionA).toContain('z: series.z');
+    expect(optionA).toContain("focus: 'series'");
+    expect(optionA).not.toContain('step: series.step');
+
+    // Option B: dashed step reference line for statutory caps
+    const optionB = buildLineChart(data, {
+      ...base,
+      seriesLineTypes: ['solid', 'dashed'],
+      seriesLineWidths: [3, 2],
+      seriesShowSymbols: [true, false],
+      seriesStep: [false, 'end'],
+      seriesZ: [2, 3],
+    });
+    expect(optionB).toContain('"step":"end"');
+    expect(optionB).toContain('step: series.step');
+    expect(optionB).not.toContain("focus: 'series'");
+
+    // Invalid per-series option arrays fail fast
+    expect(() => buildLineChart(data, { ...base, seriesLineTypes: ['solid'] })).toThrow('seriesLineTypes');
+    expect(() => buildLineChart(data, { ...base, seriesLineTypes: ['solid', 'wavy'] })).toThrow('seriesLineTypes');
+    expect(() => buildLineChart(data, { ...base, seriesLineTypes: ['solid', [6, 0]] })).toThrow('seriesLineTypes');
+    expect(() => buildLineChart(data, { ...base, seriesLineWidths: [3, 0] })).toThrow('seriesLineWidths');
+    expect(() => buildLineChart(data, { ...base, seriesShowSymbols: [true, 'no'] })).toThrow('seriesShowSymbols');
+    expect(() => buildLineChart(data, { ...base, seriesStep: [false, 'diagonal'] })).toThrow('seriesStep');
+    expect(() => buildLineChart(data, { ...base, seriesZ: [2, Number.NaN] })).toThrow('seriesZ');
+  });
 });
