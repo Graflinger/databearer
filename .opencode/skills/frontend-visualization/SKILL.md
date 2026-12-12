@@ -282,6 +282,13 @@ Common optional fields:
 - `xKey`, `yKey`
 - `seriesKeys`, `seriesNames` for multi-series charts
 - `smooth` for line charts
+- Line only:
+  - `secondaryYAxisLabel` + `seriesYAxisIndex` (`0` left, `1` right) for dual-axis charts.
+  - `seriesLineTypes` (`'solid'`, `'dashed'`, `'dotted'`, or dash array such as `[6, 5]`),
+    `seriesLineWidths` (positive px per series), `seriesShowSymbols` (booleans; symbols still
+    appear on hover when `false`), `seriesStep` (`false`, `true`, `'start'`, `'middle'`, `'end'`),
+    `seriesZ` (drawing z-order independent of legend order), and `focusSeries: true` (dims other
+    series on line or legend hover). All are optional and leave default output unchanged when omitted.
 - `color`, `colors`, `stacked` for bar/multi-series styling
 - Bar only: `yAxisMin`/`yAxisMax` fix the value axis (e.g. `-1`/`1` for correlations);
   omitted bounds leave existing charts unchanged.
@@ -290,6 +297,32 @@ Common optional fields:
   `xDecimals`/`yDecimals`, `trendLines` (least-squares line per group). Scatter
   scripts have no `xData`; test their tables against the CSV (see
   `tests/strompreis-korrelation-post.test.js`).
+
+### Handling overlapping line series
+
+When two or more series in a line chart can coincide or hug each other (for example
+award prices against a statutory cap, or awarded volumes against tender volumes and
+bids), identical solid lines hide the lower series in static views, mobile layouts,
+and screenshots. Use one of these patterns from `buildLineChart`:
+
+- **Option A — Dashed reference line on top:** keep the primary measured series
+  `solid` (e.g. `seriesLineWidths: [3, 2]`, `seriesShowSymbols: [true, false]`, lower
+  `z`) and draw the reference/limit series dashed (`[6, 5]` or `'dashed'`, higher `z`).
+  At exact overlaps, the solid primary line shows through the gaps of the dashed line
+  as a clearly readable two-tone line. Always place the **dashed** line at the higher
+  `seriesZ`, never underneath the solid line.
+- **Option B — Dashed step reference line:** same as Option A plus
+  `seriesStep: [false, 'end']` when the reference series is a discrete statutory cap,
+  tariff, or regime limit that changes in steps across periods (e.g. EEG `Höchstwert`).
+- **Equal-rank overlapping series:** when two measured series remain solid (e.g.
+  awarded vs. bid volumes), give the lower series a wider stroke (e.g. `3.5`) and the
+  upper series a slimmer stroke (`2`) with explicit `seriesZ`, so the wider line
+  remains visible along both edges.
+- Pair overlapping multi-series line charts with `focusSeries: true` so hovering any
+  line or legend entry fades the other series for interactive inspection.
+
+Reference implementation: `src/data_ingestion/charts/windkraftausschreibungen_2026_bilanz.js`
+(`runden-mengen.js` for Option A + width hierarchy, `zuschlagswert.js` for Option B).
 
 ## Troubleshooting
 

@@ -17,6 +17,12 @@
  * @param {Array<number>} options.seriesYAxisIndex - Axis (0 left, 1 right) per series key
  * @param {string} options.narrowGridTop - Grid top below 600px width, for wrapping legends (optional)
  * @param {boolean} options.narrowShortYearLabels - Below 600px, show every year label as '’19' (optional)
+ * @param {Array<string|Array<number>>} options.seriesLineTypes - Line style per series ('solid', 'dashed', 'dotted', or dash array like [6, 5])
+ * @param {Array<number>} options.seriesLineWidths - Line width in px per series (positive numbers)
+ * @param {Array<boolean>} options.seriesShowSymbols - Whether to render point symbols per series (still shown on hover)
+ * @param {Array<boolean|string>} options.seriesStep - Step line mode per series (false, true, 'start', 'middle', 'end')
+ * @param {Array<number>} options.seriesZ - Drawing z-order per series (higher draws on top, independent of legend order)
+ * @param {boolean} options.focusSeries - Fade non-hovered series on line or legend hover (default: false)
  * @returns {string} JavaScript code for the chart
  */
 function buildLineChart(data, options = {}) {
@@ -35,6 +41,12 @@ function buildLineChart(data, options = {}) {
     seriesYAxisIndex = null,
     narrowGridTop = '',
     narrowShortYearLabels = false,
+    seriesLineTypes = null,
+    seriesLineWidths = null,
+    seriesShowSymbols = null,
+    seriesStep = null,
+    seriesZ = null,
+    focusSeries = false,
   } = options;
 
   if (!containerId) {
@@ -51,6 +63,52 @@ function buildLineChart(data, options = {}) {
   // Multi-series mode
   const isMultiSeries = seriesKeys && Array.isArray(seriesKeys) && seriesKeys.length > 0;
 
+  const isValidLineType = (value) => (
+    value === 'solid' || value === 'dashed' || value === 'dotted'
+    || (Array.isArray(value) && value.length > 0 && value.every((n) => typeof n === 'number' && Number.isFinite(n) && n > 0))
+  );
+  const isValidStep = (value) => (
+    value === false || value === true || value === 'start' || value === 'middle' || value === 'end'
+  );
+  const validateSeriesOption = (name, values, predicate, description) => {
+    if (values === null || values === undefined) return false;
+    if (!(isMultiSeries && Array.isArray(values) && values.length === seriesKeys.length && values.every(predicate))) {
+      throw new Error(`${name} requires seriesKeys and one ${description} per key`);
+    }
+    return true;
+  };
+
+  const hasSeriesLineTypes = validateSeriesOption(
+    'seriesLineTypes',
+    seriesLineTypes,
+    isValidLineType,
+    "line type ('solid', 'dashed', 'dotted', or positive dash array)",
+  );
+  const hasSeriesLineWidths = validateSeriesOption(
+    'seriesLineWidths',
+    seriesLineWidths,
+    (width) => typeof width === 'number' && Number.isFinite(width) && width > 0,
+    'positive line width',
+  );
+  const hasSeriesShowSymbols = validateSeriesOption(
+    'seriesShowSymbols',
+    seriesShowSymbols,
+    (flag) => typeof flag === 'boolean',
+    'boolean showSymbol flag',
+  );
+  const hasSeriesStep = validateSeriesOption(
+    'seriesStep',
+    seriesStep,
+    isValidStep,
+    "step mode (false, true, 'start', 'middle', or 'end')",
+  );
+  const hasSeriesZ = validateSeriesOption(
+    'seriesZ',
+    seriesZ,
+    (z) => typeof z === 'number' && Number.isFinite(z),
+    'finite z-order number',
+  );
+
   let seriesData;
   if (isMultiSeries) {
     seriesData = seriesKeys.map((key, index) => ({
@@ -59,6 +117,11 @@ function buildLineChart(data, options = {}) {
       data: data.map((d) => d[key]),
       color: colors && colors[index] ? colors[index] : null,
       ...(hasSecondaryAxis ? { yAxisIndex: seriesYAxisIndex[index] } : {}),
+      ...(hasSeriesLineTypes ? { lineType: seriesLineTypes[index] } : {}),
+      ...(hasSeriesLineWidths ? { lineWidth: seriesLineWidths[index] } : {}),
+      ...(hasSeriesShowSymbols ? { showSymbol: seriesShowSymbols[index] } : {}),
+      ...(hasSeriesStep ? { step: seriesStep[index] } : {}),
+      ...(hasSeriesZ ? { z: seriesZ[index] } : {}),
     }));
   } else {
     const yData = data.map((d) => d[yKey]);
@@ -249,14 +312,14 @@ function buildLineChart(data, options = {}) {
         name: series.name,
         data: series.data,
         type: 'line',
-        smooth: ${smooth},${hasSecondaryAxis ? '\n        yAxisIndex: series.yAxisIndex,' : ''}
+        smooth: ${smooth},${hasSecondaryAxis ? '\n        yAxisIndex: series.yAxisIndex,' : ''}${hasSeriesStep ? '\n        step: series.step,' : ''}${hasSeriesShowSymbols ? '\n        showSymbol: series.showSymbol,' : ''}${hasSeriesZ ? '\n        z: series.z,' : ''}
         lineStyle: {
-          width: 2.5,
+          width: ${hasSeriesLineWidths ? 'series.lineWidth' : '2.5'},${hasSeriesLineTypes ? '\n          type: series.lineType,' : ''}
           color: series.color || colors.defaultColors[index % colors.defaultColors.length]
         },
         itemStyle: {
           color: series.color || colors.defaultColors[index % colors.defaultColors.length]
-        },
+        },${focusSeries ? "\n        emphasis: {\n          focus: 'series'\n        },\n        blur: {\n          lineStyle: { opacity: 0.2 },\n          itemStyle: { opacity: 0.2 }\n        }," : ''}
         symbolSize: 6
       })),
       grid: {

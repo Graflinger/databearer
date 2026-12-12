@@ -210,6 +210,14 @@ frozen data entity** workflow. Use the article year even when data spans many ye
 keep frozen article evidence separate from live dashboard snapshots. A refresh must
 update chart inputs, provenance, article numbers/dates and tests together.
 
+In multi-series line charts, check whether lines can overlap or run near-identically
+(such as actuals against a statutory cap or bids against awards). Style reference or
+limit series distinctly using `lineChart.js` options (`seriesLineTypes`,
+`seriesLineWidths`, `seriesShowSymbols`, `seriesStep`, `seriesZ`, `focusSeries: true`)
+— Option A (dashed reference line on top of a solid series) or Option B (dashed step
+reference line with `step: 'end'` for discrete caps/thresholds), plus width hierarchy
+when two measured series overlap — as documented in `frontend-visualization`.
+
 ## Workflow
 
 1. Confirm the article angle and the exact claim the data supports.
@@ -238,6 +246,8 @@ Before considering a post complete:
   is kept in the text, and no verb is stronger than the evidence.
 - The strongest claim is backed by data shown in the post.
 - Every chart has static evidence, units, period and a verified source.
+- Multi-series line charts stay readable where lines overlap (dashed/step reference
+  line on top or stroke-width hierarchy, no series hidden in static views).
 - Caveats are explicit, stated once and in plain words.
 - No author "wir"/"unser" for the author's own work; one-author voice.
 - The data/methodology section is short; technical detail lives in `docs/`.
