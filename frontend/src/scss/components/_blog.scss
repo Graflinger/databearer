@@ -33,6 +33,20 @@
   color: var(--ink-muted);
 }
 
+.topic-hub-links {
+  max-width: 780px;
+  margin: 12px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.topic-hub-label {
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-right: 4px;
+}
+
 /* Whole-card links (archives, related posts, search results): the heading is the
    link text, so the card keeps its own colours and is never underlined. Scoped to
    the card class so pagination and other links keep their own styling. */

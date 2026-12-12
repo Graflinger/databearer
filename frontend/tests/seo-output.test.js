@@ -273,8 +273,20 @@ if (enabled && !htmlFiles.length) {
     expect(entities.find((entity) => entity['@type'] === 'Organization')).toMatchObject({
       name: site.name, url: absolute('/'), description: site.description, sameAs: site.social,
       founder: { '@type': 'Person', name: site.author, url: absolute(site.authorUrl) },
+      publishingPrinciples: absolute(site.publishingPrinciples),
       logo: { '@type': 'ImageObject', url: absolute('/images/logo_transparent.png'), width: expect.any(Number), height: expect.any(Number) },
     });
+  });
+
+  test('topic hub links resolve to generated public pages and appear only on page 1', () => {
+    for (const slug of Object.keys(topicNames)) {
+      const page1 = pages.get(absolute(`/themen/${slug}/`));
+      const hubLinks = [...page1.querySelectorAll('.topic-hub-links a')];
+      expect(hubLinks.length).toBeGreaterThan(0);
+      for (const link of hubLinks) expect(pages.has(absolute(link.getAttribute('href')))).toBe(true);
+    }
+    const energiePage2 = pages.get(absolute('/themen/energie/1/'));
+    if (energiePage2) expect(energiePage2.querySelectorAll('.topic-hub-links')).toHaveLength(0);
   });
 
   test('search includes every published feed article', () => {
@@ -334,6 +346,7 @@ if (enabled && !htmlFiles.length) {
     expect(urls).toContain(absolute('/dashboards/strom/'));
     expect(urls).toContain(absolute('/1/'));
     expect(urls).toContain(absolute('/about/')); // The author URL of every article.
+    expect(urls).toContain(absolute('/quellen/')); // Methodology and corrections page.
     for (const route of ['/suche/', '/404.html']) expect(urls).not.toContain(absolute(route));
     for (const entry of entries) {
       const url = absoluteLink(one(entry, 'loc').textContent);
@@ -386,6 +399,7 @@ if (enabled && !htmlFiles.length) {
     }
     for (const item of jsonFeed.items) expect(links).toContain(absolute(item.url));
     for (const item of search) expect(links).toContain(absolute(item.url)); // Articles and dashboards.
+    expect(links).toContain(absolute('/quellen/'));
     expect(sitemapUrls.has(absolute('/llms.txt'))).toBe(false);
   });
 

@@ -8,34 +8,34 @@ description: Über Stefan Graf und Databearer – datenbasierter Journalismus zu
 
 ## Hi, ich bin Stefan Graf
 
-Ich bin der Gründer von **databearer**. Dieser Blog soll als Plattform dienen, um verschiedene Artikel und Beiträge zu teilen, die auf Daten und Fakten basieren.
+Ich bin der Gründer und Autor von **Databearer**. Auf diesem Blog ordne ich aktuelle Debatten anhand öffentlich zugänglicher Daten, nachvollziehbarer Quellen und interaktiver Visualisierungen ein – statt bei verkürzten Schlagzeilen stehen zu bleiben.
 
-Mir ist hier besonders wichtig, aktuelle Diskussionen in den richtigen Kontext zu setzen und faktenbasiert zu arbeiten. Hierfür nutze ich vor allem auch verschiedene Datenvisualisierungen, um das zu hinterlegen.
+## Mein Background & Themenschwerpunkte
 
-## Mein Background
+Ich bin seit mehreren Jahren als **Data Scientist / Data Engineer / Analyst** tätig und arbeite täglich mit der Beschaffung, Bereinigung und Auswertung von Daten. Diese Erfahrung verbinde ich hier mit meinem Interesse an datenintensiven öffentlichen Debatten:
 
-Ich bin seit mehreren Jahren als **Data Scientist/Engineer/Analyst** tätig und habe somit viel Erfahrung in der Beschaffung, Aufbereitung und Analyse von Daten.
+- **Energiewende & Strommarkt** (u. a. Windkraftausschreibungen, Batteriespeicher, Strom- und Gaspreise sowie das tägliche [Strom-Dashboard für Deutschland](/dashboards/strom/))
+- **Wirtschaft & Industriepolitik**
+- **Öffentliche Finanzen** (u. a. Steuereinnahmen und Staatsverschuldung im internationalen Vergleich)
+- **Politik & Gesellschaft**
 
-Das will ich hier kombinieren mit meinem Interesse an verschiedenen Themen wie:
+## Arbeitsweise, Transparenz & Open Source
 
-- Wirtschaft
-- Finanzthemen
-- Energiewende
-- Andere gesellschaftliche Felder
+Databearer verfolgt einen reproduzierbaren, quelloffenen Ansatz: Alle Artikel nennen ihre konkreten Primärquellen, Zeiträume und Abgrenzungen. Artikeldaten bleiben auf ihrem jeweiligen Veröffentlichungsstand eingefroren, während Live-Daten im Strom-Dashboard getrennt und mit transparentem Datenstand geführt werden. Details zu Primärquellen, Methodik und dem Umgang mit Korrekturen stehen auf der Seite [Quellen, Methodik & Korrekturen](/quellen/).
 
-## Transparenz & Open Source
+Soweit möglich liegt der gesamte Code für Datenaufbereitung und Website offen auf GitHub:
 
-Mein Ansatz ist nicht nur das datenbasierte Bloggen über diese Themenfelder. Zusätzlich will ich für maximale **Transparenz** sorgen, indem die ganze Datenanalyse - soweit möglich - aus meinem eigenen Open Source Code besteht.
+- Datenanalysen & Pipeline: [GitHub – databearer (`pipeline/`)](https://github.com/Graflinger/databearer/tree/main/pipeline)
+- Website & Diagramme: [GitHub – databearer (`frontend/`)](https://github.com/Graflinger/databearer/tree/main/frontend)
 
-Den Code zu den Datenanalysen findest du hier: [GitHub - databearer (Pipeline)](https://github.com/Graflinger/databearer/tree/main/pipeline)
+## Korrekturen & Feedback willkommen
 
-Das Frontend hier: [GitHub - databearer (Frontend)](https://github.com/Graflinger/databearer/tree/main/frontend)
+Transparenz schließt eine offene Fehler- und Feedbackkultur ein. Inhaltliche oder datenbezogene Korrekturen werden im jeweiligen Artikel sichtbar mit Datum dokumentiert (siehe [Korrekturrichtlinie](/quellen/#korrekturrichtlinie)).
 
-## Feedback willkommen
+Anmerkungen, Themenvorschläge oder Hinweise auf Daten- und Darstellungsfehler sind jederzeit willkommen:
 
-Diese Transparenz schließt auch eine gewisse Feedbackkultur mit ein. Falls du Anmerkungen, Verbesserungsvorschläge oder einen sonstigen produktiven Input hast, würde es mich freuen, wenn du ihn auf einem der verschiedenen Kanäle mit mir teilst.
-
-Für Hinweise auf Daten- oder Darstellungsfehler kannst du auch ein [Issue im öffentlichen Projekt](https://github.com/Graflinger/databearer/issues) eröffnen. Bitte nenne den Artikel, die betroffene Zahl oder Aussage und möglichst eine überprüfbare Quelle. Veröffentliche dort keine privaten oder vertraulichen Informationen.
+- Über ein [Issue im öffentlichen GitHub-Projekt](https://github.com/Graflinger/databearer/issues) – bitte mit Artikel, betroffener Zahl oder Aussage und möglichst einer überprüfbaren Quelle (keine privaten oder vertraulichen Daten posten).
+- Per E-Mail über die Kontaktangaben im [Impressum](/impressum/).
 
 ---
 
